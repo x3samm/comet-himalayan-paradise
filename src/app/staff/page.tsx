@@ -3,14 +3,15 @@ import Link from "next/link";
 import { Mail, Phone, LockKeyhole } from "lucide-react";
 import { requestCode, saveFollowUp, signIn, signOut } from "./actions";
 import { api, forms, staffToken, statuses, type Enquiry } from "./data";
-import { EmailLink } from "./EmailLink";
+import { cookies } from "next/headers";
+import { pendingEmailCookie } from "@/lib/staffSession";
 
 export const metadata: Metadata = {title:"Staff enquiries | CHP",robots:{index:false,follow:false}};
 export const dynamic="force-dynamic";
 const field="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm";
 const button="rounded-lg bg-green-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-800";
 const time=new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"});
-const notices:Record<string,string>={slow:"Please wait a minute before requesting another code.",login:"Unable to verify access. Check your email and use the latest code.",delivery:"Email delivery is unavailable. Please try again later.",expired:"Please sign in again.",saved:"Follow-up saved.",invalid:"Check the follow-up details and try again.",conflict:"Unable to save. Refresh the enquiry and check for another staff member’s changes."};
+const notices:Record<string,string>={email:"Enter a valid admin email address.",slow:"Please wait a minute before requesting another code.",login:"Unable to verify access. Check your email and use the latest code.",delivery:"Email delivery is unavailable. Please try again later.",expired:"Please sign in again.",saved:"Follow-up saved.",invalid:"Check the follow-up details and try again.",conflict:"Unable to save. Refresh the enquiry and check for another staff member’s changes."};
 function label(key:string) {return key.replace(/([a-z])([A-Z])/g,"$1 $2").replace(/[_-]/g," ").replace(/^./,s=>s.toUpperCase());}
 function detail(value:unknown):React.ReactNode {
   if(value===null||value===undefined||value==="") return "—";
@@ -27,17 +28,18 @@ export default async function Staff({searchParams}:{searchParams:Promise<Params>
   const notice=notices[get("notice")];
   const token=await staffToken();
   if (!token) {
-    const verify=get("step")==="verify";
+    const pendingEmail=(await cookies()).get(pendingEmailCookie)?.value;
+    const verify=get("step")==="verify" && !!pendingEmail;
     return <section className="mx-auto max-w-md px-5 pb-20 pt-32">
-      <EmailLink/><div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
+      <div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
       <LockKeyhole className="mb-5 text-green-900" aria-hidden/><h1 className="text-3xl font-semibold">Staff login</h1>
-      <p className="my-4 text-sm text-stone-600">{verify?"Copy the sign-in link from your email and paste it below, or enter the one-time code.":"Enter your approved CHP admin email to receive a sign-in email."}</p>
+      <p className="my-4 text-sm text-stone-600">{verify?`Enter the one-time code sent to ${pendingEmail}.`:"Enter your admin email to receive a one-time code."}</p>
       {notice&&<p role="status" className="mb-4 text-sm text-amber-900">{notice}</p>}
       <form action={verify?signIn:requestCode} className="grid gap-4">
-      <label>Admin email<input name="email" type="email" autoComplete="email" required className={field}/></label>
-      {verify&&<label>Sign-in link or one-time code<input name="code" type="password" autoComplete="one-time-code" required maxLength={4000} className={field}/></label>}
-      <button className={button}>{verify?"Sign in":"Send sign-in email"}</button></form>
-      {verify&&<Link href="/staff" className="mt-4 block text-sm underline">Request another email</Link>}</div></section>;
+      {!verify&&<label>Admin email<input name="email" type="email" autoComplete="email" required className={field}/></label>}
+      {verify&&<label>One-time code<input name="code" type="text" inputMode="numeric" pattern="[0-9]{6,10}" autoComplete="one-time-code" autoFocus required maxLength={10} className={field}/></label>}
+      <button className={button}>{verify?"Sign in":"Send code"}</button></form>
+      {verify&&<div className="mt-4 flex gap-4 text-sm underline"><form action={requestCode}><button>Resend code</button></form><Link href="/staff">Change email</Link></div>}</div></section>;
   }
   const search=get("q").trim().slice(0,120),status=get("status"),form=get("form");
   const page=Math.max(1,Math.min(1000000,Number.parseInt(get("page"),10)||1));

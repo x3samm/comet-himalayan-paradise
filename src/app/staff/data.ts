@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { anonKey, projectUrl } from "@/lib/chpSupabase";
 
-export const cookieName = "chp_staff";
+import { accessCookie } from "@/lib/staffSession";
 export const statuses = ["New", "Contacted", "Closed"];
 export const forms: Record<string,string> = {
   query:"General query", journey:"Journey planning", cottage:"Cottage booking", dreamspace:"Dream space",
@@ -27,6 +27,6 @@ export async function isAdmin(token:string) {
 }
 
 export async function staffToken() {
-  const token = (await cookies()).get(cookieName)?.value;
+  const token = (await cookies()).get(accessCookie)?.value;
   return token && await isAdmin(token) ? token : null;
 }

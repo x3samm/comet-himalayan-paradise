@@ -2,46 +2,39 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { anonKey, projectUrl } from "@/lib/chpSupabase";
-import { api, cookieName, isAdmin, staffToken, statuses } from "./data";
+import { anonKey } from "@/lib/chpSupabase";
+import { api, isAdmin, staffToken, statuses } from "./data";
+
+import { accessCookie, refreshCookie, pendingEmailCookie, sessionCookies, staffCookie } from "@/lib/staffSession";
 
 export async function requestCode(form:FormData) {
-  const email=String(form.get("email")||"").trim().toLowerCase();
+  const jar=await cookies();
+  const email=String(form.get("email") ?? jar.get(pendingEmailCookie)?.value ?? "").trim().toLowerCase();
+  if (email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) redirect("/staff?notice=email");
   const res=await api("/functions/v1/chp-staff-code",anonKey,{method:"POST",body:JSON.stringify({email})});
   if (!res.ok) redirect("/staff?notice="+(res.status===429?"slow":"delivery"));
+  jar.set(pendingEmailCookie,email,{...staffCookie,maxAge:3600});
   redirect("/staff?step=verify");
 }
 
-export async function finishEmailLink(form:FormData) {
-  const token=String(form.get("token")||"");
-  if (token.length>12000 || !token || !await isAdmin(token)) redirect("/staff?notice=login");
-  (await cookies()).set(cookieName,token,{httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"strict",path:"/staff",maxAge:3600});
-  redirect("/staff");
-}
-
 export async function signIn(form:FormData) {
-  const email = String(form.get("email") || "").trim().toLowerCase();
+  const jar = await cookies();
+  const email = jar.get(pendingEmailCookie)?.value;
+  if (!email) redirect("/staff?notice=expired");
   const code = String(form.get("code") || "").trim();
-  let verification: Record<string,string> = {email,token:code,type:"email"};
-  if (code.startsWith("https://")) {
-    let link: URL;
-    try { link=new URL(code); } catch { redirect("/staff?step=verify&notice=login"); }
-    const hash=link.searchParams.get("token");
-    if (link.origin!==projectUrl || link.pathname!=="/auth/v1/verify" || !hash)
-      redirect("/staff?step=verify&notice=login");
-    verification={token_hash:hash,type:"email"};
-  }
-  const result = await api("/auth/v1/verify", anonKey, {method:"POST",body:JSON.stringify(verification)});
+  if (!/^\d{6,10}$/.test(code)) redirect("/staff?step=verify&notice=login");
+  const result = await api("/auth/v1/verify", anonKey, {method:"POST",body:JSON.stringify({email,token:code,type:"email"})});
   if (!result.ok) redirect("/staff?step=verify&notice="+(result.status===429?"slow":"login"));
   const session = await result.json();
-  if (!session.access_token || !await isAdmin(session.access_token)) redirect("/staff?notice=login");
-  (await cookies()).set(cookieName,session.access_token,{httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"strict",path:"/staff",maxAge:Math.min(session.expires_in,3600)});
+  if (!session.refresh_token || !session.access_token || !await isAdmin(session.access_token)) redirect("/staff?notice=login");
+  for (const item of sessionCookies(session)) jar.set({...item,...staffCookie});
+  jar.set(pendingEmailCookie,"",{...staffCookie,maxAge:0});
   redirect("/staff");
 }
 export async function signOut() {
   const jar=await cookies();
-  const token=jar.get(cookieName)?.value;
-  jar.set(cookieName,"",{path:"/staff",maxAge:0});
+  const token=jar.get(accessCookie)?.value;
+  for (const name of [accessCookie,refreshCookie,pendingEmailCookie]) jar.set(name,"",{...staffCookie,maxAge:0});
   if (token) await api("/auth/v1/logout?scope=local", token,{method:"POST"}).catch(()=>null);
   redirect("/staff");
 }
