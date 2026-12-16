@@ -11,15 +11,15 @@ export function Testimonials() {
   const featured = testimonials.slice(0, 1);
 
   return (
-    <section className="py-14 lg:py-20 bg-stone-50">
+    <section className="guest-letter py-14 lg:py-20 bg-stone-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Testimonials"
+          eyebrow="Guest journal"
           title="What our guests say"
-          subtitle="Stories from the mountains — straight from the hearts of those who've been there."
+
         />
 
-        <div className="mt-14 grid grid-cols-1 max-w-2xl mx-auto gap-6">
+        <div className="mt-8 grid grid-cols-1 max-w-2xl mx-auto gap-6">
           {featured.map((t, i) => (
             <motion.article
               key={t.id}
@@ -63,7 +63,7 @@ export function Testimonials() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-7 text-center">
           <Link
             href="/testimonials"
             className="inline-flex items-center gap-2 bg-green-900 hover:bg-green-800 text-white font-semibold text-sm px-8 py-3.5 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-green-900/25 hover:-translate-y-0.5"

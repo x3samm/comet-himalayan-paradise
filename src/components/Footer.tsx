@@ -1,12 +1,12 @@
 import Link from "next/link";
-import Image from "next/image";
+import { Signature } from "@/components/Signature";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { SocialBrandIcon } from "@/components/ui/SocialBrandIcon";
 import { siteEmails } from "@/lib/siteContact";
 
 const footerLinks = {
   Explore: [
-    { href: "/enclave", label: "CHP Enclave" },
+    { href: "/chp-enclave", label: "CHP Enclave" },
     { href: "/gateways", label: "Associate with CHP" },
     { href: "/camps", label: "Holiday Camps" },
     { href: "/treks", label: "Himalayan Treks" },
@@ -50,7 +50,7 @@ const footerLinks = {
 
 const socials = [
   {
-    href: "https://www.linkedin.com/in/ram-datt-bhatt-06122818/",
+    href: "https://www.linkedin.com/company/comet-himalayan-paradise/",
     label: "LinkedIn",
     brand: "linkedin" as const,
   },
@@ -73,7 +73,7 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-green-900/20 bg-[#173f32] text-slate-200">
+    <footer className="chp-footer border-t border-green-900/20 bg-[#173f32] text-slate-200">
       {/* Main footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
@@ -85,21 +85,11 @@ export function Footer() {
               className="inline-block mb-5 transition-transform duration-200 hover:scale-[1.02]"
               aria-label="CHP Himalayan Paradise Home"
             >
-              <div className="bg-white/95 backdrop-blur-sm p-2 rounded-xl inline-flex items-center shadow-md border border-white/20">
-                <Image
-                  src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/79abc1c0-afd2-4cfe-bfe3-c8ce0b20faf5-chatgpt-image-aug-31-2026-11-56-21-pm.png"
-                  alt="CHP Himalayan Paradise"
-                  width={200}
-                  height={60}
-                  className="h-12 sm:h-14 w-auto object-contain"
-                />
-              </div>
+              <Signature />
             </Link>
 
             <p className="text-slate-400 text-sm leading-relaxed max-w-xs mb-6">
-              Immersive Himalayan travel experiences — holiday camps, guided
-              treks, wellness retreats, and cultural adventures in the heart of
-              the Indian Himalayas.
+              Mountain stays, journeys and second homes in Kumaon, Uttarakhand.
             </p>
 
             {/* Contact */}

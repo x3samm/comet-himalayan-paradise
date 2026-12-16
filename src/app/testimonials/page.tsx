@@ -16,10 +16,10 @@ export default function TestimonialsPage() {
     <main className="pt-20 min-h-screen bg-stone-50">
       <section className="py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
+          <SectionHeader primary
             eyebrow="Testimonials"
-            title="What Travelers Say"
-            subtitle="Stories from the mountains — straight from the hearts of those who've been there."
+            title="Guest stories"
+            subtitle="Memories from our camps, trails and retreats."
           />
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

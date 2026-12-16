@@ -21,9 +21,9 @@ export default function GalleryPage() {
       : { photo: album.photos[0], label: "Barabisi", position: "50% 55%" };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-8 lg:pt-36">
+    <div className="chp-gallery mx-auto max-w-7xl px-4 pt-24 pb-20 sm:px-8 lg:pt-28">
       <header className="text-center">
-        <div className="relative isolate flex h-48 items-end justify-between overflow-hidden rounded-3xl bg-chp-forest p-5 text-left text-white sm:h-64 sm:p-9 lg:h-72">
+        <div className="relative isolate flex h-72 items-end justify-between overflow-hidden rounded-3xl bg-chp-forest p-5 text-left text-white sm:h-96 sm:p-9 lg:h-[30rem]">
           <Image key={cover.photo.src} src={cover.photo.src} alt="" fill loading="eager"
             style={{ objectPosition: cover.position }} className="object-cover" />
           <div className="absolute inset-0 bg-linear-to-t from-[#031912]/90 via-[#031912]/25 to-transparent" />

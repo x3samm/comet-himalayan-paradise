@@ -1,3 +1,4 @@
+import { Masthead } from "@/components/ui/Masthead";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -42,21 +43,6 @@ export const metadata: Metadata = {
    Shared visual tokens
    ------------------------------------------------------------------ */
 
-/*
- * Hero typography follows the homepage visual hierarchy.
- */
-const HERO_TITLE_CLASS =
-  "text-white text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] mb-4";
-
-const HERO_TAG_CLASS =
-  "inline-flex items-center rounded-full bg-green-900/90 px-4 py-1.5 text-white text-xs font-semibold uppercase tracking-[0.18em] mb-4";
-
-const HERO_SUBTITLE_CLASS =
-  "text-white text-base sm:text-lg font-bold tracking-wide mb-4";
-
-const HERO_DESCRIPTION_CLASS =
-  "max-w-3xl text-white text-sm sm:text-base md:text-lg font-bold leading-relaxed";
-
 const IMAGE_BOX =
   "relative aspect-video w-full overflow-hidden";
 
@@ -83,38 +69,8 @@ export default function CampsPage() {
       {/* =========================================================
           HERO
           ========================================================= */}
-      <section className="relative h-[65vh] min-h-[480px] overflow-hidden">
-        <Image
-          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/38f2e4c5-2d33-48f0-9695-8f607faf69d8-scaled-holiday-camp-header-1.webp"
-          alt="Himalayan holiday camp"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-
-        {/* Hero image readability overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70" />
-
-        {/* Hero content */}
-        <div className="absolute inset-0 flex flex-col items-center justify-start px-4 pt-12 text-center sm:px-6 sm:pt-16 md:pt-20 lg:pt-24">
-          <p className={HERO_TAG_CLASS}>
-            Holiday Camps
-          </p>
-
-          <h1 className={HERO_TITLE_CLASS}>
-            Live the Himalayan Life
-          </h1>
-
-          <p className={HERO_SUBTITLE_CLASS}>
-            DISCOVER → VISIT → EXPERIENCE → RETURN → CONNECT → JOIN → BELONG
-          </p>
-
-          <p className={HERO_DESCRIPTION_CLASS}>
-            Adventure. Wellness. Culture. Nature. Your Himalayan Escape, Your Way.
-          </p>
-        </div>
-      </section>
+      <Masthead category="Outdoor stays" title="Holiday camps"
+        intro="Explore the hills by day and share stories around the fire at dusk." src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/38f2e4c5-2d33-48f0-9695-8f607faf69d8-scaled-holiday-camp-header-1.webp" />
 
       {/* =========================================================
           OVERVIEW

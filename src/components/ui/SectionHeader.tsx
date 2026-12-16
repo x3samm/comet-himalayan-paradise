@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
+  primary?: boolean;
   eyebrow?: string;
   title: string;
   subtitle?: string;
@@ -13,6 +14,7 @@ interface SectionHeaderProps {
 }
 
 export function SectionHeader({
+  primary = false,
   eyebrow,
   title,
   subtitle,
@@ -20,11 +22,12 @@ export function SectionHeader({
   light = false,
   className,
 }: SectionHeaderProps) {
+  const Heading = primary ? "h1" : "h2";
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: "0px" }}
       transition={{ duration: 0.6 }}
       className={cn(
         "max-w-2xl",
@@ -42,14 +45,14 @@ export function SectionHeader({
           {eyebrow}
         </p>
       )}
-      {title && <h2
+      {title && <Heading
         className={cn(
           "text-3xl sm:text-4xl font-bold leading-tight tracking-tight",
           light ? "text-white" : "text-slate-800"
         )}
       >
         {title}
-      </h2>}
+      </Heading>}
       {subtitle && (
         <p
           className={cn(

@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #f8f7f3;
+  --color-background: #f8f6f0;
   --color-foreground: #26352f;
-  --color-chp-forest: #173f32;
+  --color-chp-forest: #193b34;
   --color-chp-sage: #e8eee8;
-  --color-chp-cream: #f8f7f3;
-  --color-chp-orange: #c9753e;
+  --color-chp-cream: #f8f6f0;
+  --color-chp-orange: #957342;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -26,11 +26,11 @@ body {
 }
 
 :root {
-  --chp-forest: #173f32;
+  --chp-forest: #193b34;
   --chp-forest-deep: #112f27;
   --chp-sage: #e8eee8;
-  --chp-cream: #f8f7f3;
-  --chp-orange: #c9753e;
+  --chp-cream: #f8f6f0;
+  --chp-orange: #957342;
   --chp-ink: #26352f;
   --chp-muted: #68756f;
   --chp-line: rgba(39, 62, 51, 0.12);
@@ -86,43 +86,10 @@ body {
 
 /* ── Gradient text utility ── */
 .gradient-text {
-  background: linear-gradient(135deg, #173f32, #c9753e);
+  background: linear-gradient(135deg, #193b34, #957342);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-/* ── Marquee ticker ── */
-.marquee-track {
-  width: max-content;
-  animation: marquee-scroll 60s linear infinite;
-}
-
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-    flex-wrap: wrap;
-    width: 100%;
-  }
-}
-
-/* ── Hero overlay gradient ── */
-.hero-overlay {
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.45) 0%,
-    rgba(0, 0, 0, 0.25) 40%,
-    rgba(0, 0, 0, 0.7) 100%
-  );
 }
 
 /* ── Card hover shadow ── */
@@ -138,17 +105,6 @@ body {
 @keyframes activity-preview-in {
   from { opacity: 0; transform: translateY(6px) scale(0.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-/* ── Scroll progress bar ── */
-#scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #173f32, #c9753e);
-  z-index: 9999;
-  transform-origin: left;
 }
 
 /* Shared CHP presentation layer. Route components keep their own layouts while
@@ -236,74 +192,269 @@ body {
   }
 }
 
-/* Desktop navigation has many intentionally visible destinations.  Browser zoom
-   reduces the CSS viewport, so compact its individual controls progressively
-   instead of dropping controls or scaling the whole bar. */
-@media (min-width: 1100px) {
-  .navbar-shell {
-    width: 100%;
-    flex-wrap: nowrap;
-  }
-
-  .navbar-desktop {
-    flex: 1 1 auto;
-    justify-content: center;
-    white-space: nowrap;
-  }
+/* The same colour scales serve existing templates and new layouts. */
+:root {
+  --pine:#193b34;
+  --ink:#172e29;
+  --paper:#f8f6f0;
+  --brass:#876638;
+  --hairline:#d8d7cb;
+  --display:var(--chp-display), Georgia, serif;
+  --font-serif:var(--display);
+  --radius-lg:.32rem;
+  --radius-xl:.4rem;
+  --radius-2xl:.45rem;
+  --radius-3xl:.5rem;
+  --color-stone-50:var(--paper);
+  --color-stone-100:#f1eee5;
+  --color-stone-200:var(--hairline);
+  --color-slate-50:#f6f6f1;
+  --color-slate-100:#eeefe9;
+  --color-slate-200:#dfe3da;
+  --color-slate-500:#5e6a64;
+  --color-slate-600:#46564f;
+  --color-slate-700:#32483f;
+  --color-slate-800:var(--ink);
+  --color-slate-900:#102420;
+  --color-green-50:#f1f4ee;
+  --color-green-100:#e2e9df;
+  --color-green-200:#c7d8cd;
+  --color-green-300:#b7cdbd;
+  --color-green-400:#9cbaab;
+  --color-green-500:#537969;
+  --color-green-600:#426858;
+  --color-green-700:#345a4e;
+  --color-green-800:#294e44;
+  --color-green-900:var(--pine);
+  --color-green-950:#102e29;
+  --color-amber-50:#f9f5eb;
+  --color-amber-100:#f2ead8;
+  --color-amber-200:#e7d8b7;
+  --color-amber-300:#d9c69e;
+  --color-amber-400:#c5a873;
+  --color-amber-500:#a1814e;
+  --color-amber-600:var(--brass);
+  --color-amber-700:#725631;
+  --color-amber-800:#614723;
+  --color-amber-900:#483519;
+  --color-amber-950:#382915;
 }
-
-/* A 1920px display at 125% browser zoom is about 1536 CSS pixels wide.
-   Keep the original full-size treatment above the 110% equivalent width. */
-@media (min-width: 1651px) {
-  .navbar-shell {
-    max-width: 100rem;
-  }
+:root {
+  --color-orange-50:var(--color-amber-50);
+  --color-orange-100:var(--color-amber-100);
+  --color-orange-200:var(--color-amber-200);
+  --color-orange-300:var(--color-amber-300);
+  --color-orange-400:var(--color-amber-400);
+  --color-orange-500:var(--color-amber-500);
+  --color-orange-600:var(--color-amber-600);
+  --color-orange-700:var(--color-amber-700);
+  --color-orange-800:var(--color-amber-800);
+  --color-orange-900:var(--color-amber-900);
+  --color-yellow-50:var(--color-amber-50);
+  --color-yellow-600:var(--color-amber-600);
+  --color-emerald-50:var(--color-green-50);
+  --color-emerald-100:var(--color-green-100);
+  --color-emerald-200:var(--color-green-200);
+  --color-emerald-300:var(--color-green-300);
+  --color-emerald-400:var(--color-green-400);
+  --color-emerald-500:var(--color-green-500);
+  --color-emerald-600:var(--color-green-600);
+  --color-emerald-700:var(--color-green-700);
+  --color-emerald-800:var(--color-green-800);
+  --color-emerald-900:var(--color-green-900);
+  --color-emerald-950:var(--color-green-950);
+  --color-teal-50:var(--color-green-50);
+  --color-teal-200:var(--color-green-200);
+  --color-teal-600:var(--color-green-600);
+  --color-lime-50:var(--color-green-50);
+  --color-lime-200:var(--color-green-200);
+  --color-lime-600:var(--color-green-600);
+  --color-cyan-50:var(--color-green-50);
+  --color-cyan-100:var(--color-green-100);
+  --color-cyan-200:var(--color-green-200);
+  --color-cyan-600:var(--color-green-600);
+  --color-sky-50:var(--color-green-50);
+  --color-sky-100:var(--color-green-100);
+  --color-sky-200:var(--color-green-200);
+  --color-sky-300:var(--color-green-300);
+  --color-sky-400:var(--color-green-400);
+  --color-sky-500:var(--color-green-500);
+  --color-sky-600:var(--color-green-600);
+  --color-sky-700:var(--color-green-700);
+  --color-sky-900:var(--color-green-900);
+  --color-blue-50:var(--color-green-50);
+  --color-blue-600:var(--color-green-600);
+  --color-blue-700:var(--color-green-700);
+  --color-blue-800:var(--color-green-800);
+  --color-violet-50:var(--color-green-50);
+  --color-violet-200:var(--color-green-200);
+  --color-violet-600:var(--color-green-600);
+  --color-violet-700:var(--color-green-700);
+  --color-purple-50:var(--color-green-50);
+  --color-purple-600:var(--color-green-600);
+  --color-fuchsia-50:var(--color-amber-50);
+  --color-fuchsia-600:var(--color-amber-600);
+  --color-pink-50:var(--color-amber-50);
+  --color-pink-200:var(--color-amber-200);
+  --color-pink-500:var(--color-amber-500);
+  --color-pink-600:var(--color-amber-600);
+  --color-rose-50:var(--color-amber-50);
+  --color-rose-200:var(--color-amber-200);
+  --color-rose-600:var(--color-amber-600);
+  --color-indigo-50:var(--color-green-50);
+  --color-indigo-600:var(--color-green-600);
 }
-
-@media (max-width: 1650px) and (min-width: 1351px) {
-  .navbar-shell { padding-inline: 1rem; }
-  .navbar-desktop { margin-left: 1rem; }
-  .navbar-links { gap: 0; }
-  .navbar-link { font-size: 12px; padding-inline: 0.45rem; }
-  .navbar-more { margin-right: 0.25rem; }
-  .navbar-more-button { font-size: 12px; padding-inline: 0.5rem; }
-  .navbar-actions { gap: 0.5rem; margin-left: 0.75rem; }
-  .navbar-ownership, .navbar-contact { font-size: 12px; padding: 0.45rem 0.7rem; }
+html { scroll-padding-top:4rem }
+body { font-kerning:normal }
+.site-main :is(h1,h2,h3):where(:not(.uppercase,.sr-only)) {
+  font-family:var(--display);
+  font-weight:500;
+  letter-spacing:-.026em;
+  line-height:1.1;
+  overflow-wrap:break-word;
 }
-
-@media (max-width: 1350px) and (min-width: 1221px) {
-  .navbar-shell { height: 3.75rem; padding-inline: 0.65rem; }
-  .navbar-logo { height: 1.85rem; }
-  .navbar-desktop { margin-left: 0.55rem; }
-  .navbar-links { gap: 0; }
-  .navbar-link { font-size: 10px; padding: 0.35rem 0.28rem; }
-  .navbar-more { margin-right: 0; }
-  .navbar-more-button { gap: 0.15rem; font-size: 10px; padding: 0.35rem 0.3rem; }
-  .navbar-actions { gap: 0.3rem; margin-left: 0.45rem; }
-  .navbar-phone { gap: 0.2rem; margin-right: 0; font-size: 10px; }
-  .navbar-phone svg { width: 0.75rem; height: 0.75rem; }
-  .navbar-socials { gap: 0; }
-  .navbar-social { width: 1.35rem; height: 1.35rem; }
-  .navbar-social svg { width: 0.68rem; height: 0.68rem; }
-  .navbar-ownership, .navbar-contact { font-size: 10px; padding: 0.38rem 0.48rem; }
+.site-main h3:not(.uppercase):is(.text-lg,.text-xl,.text-2xl) { font-size:clamp(1.45rem,1.9vw,1.8rem);font-weight:600 }
+.site-main h2:is(.text-3xl,.text-4xl) {font-size:clamp(2.15rem,3.5vw,3.4rem)}
+.site-main h1:is(.text-3xl,.text-4xl) {font-size:clamp(2.6rem,4.9vw,4.75rem)}
+.site-main :is(p,li).text-justify, .site-main .text-justify p {text-align:start}
+.site-main p.leading-relaxed {line-height:1.78}
+.site-main :is(p,li) :is(b,strong) {font-weight:550}
+.site-main :is(p,span).uppercase.text-xs {font-size:.67rem;letter-spacing:.16em;font-weight:550}
+.site-main section[id] {scroll-margin-top:1rem}
+.site-main section:is(.py-8,.py-10,.py-12,.py-14):not(.absolute):not([class*="h-["]) {padding-block:clamp(3rem,5vw,5rem)}
+.site-main [class~="bg-white"][class*="rounded-"]:not(:hover),
+.site-main article[class*="shadow"] {box-shadow:none;border-color:var(--hairline)}
+.site-main :is(a,button):is(.bg-green-900,.bg-green-800,.bg-green-950,.bg-amber-600,.bg-orange-500,.bg-emerald-900):not(.w-10):not(.w-12) {
+  border-radius:3px;
+  font-weight:500;
+  box-shadow:none;
 }
-
-/* Reserve the densest treatment for genuinely constrained desktop widths.
-   The slightly roomier 1221–1350px range covers the 150% zoom viewport. */
-@media (max-width: 1220px) and (min-width: 1100px) {
-  .navbar-shell { height: 3.5rem; padding-inline: 0.4rem; }
-  .navbar-logo { height: 1.65rem; }
-  .navbar-desktop { margin-left: 0.3rem; }
-  .navbar-links { gap: 0; }
-  .navbar-link { font-size: 9px; padding: 0.28rem 0.16rem; }
-  .navbar-more { margin-right: 0; }
-  .navbar-more-button { gap: 0.1rem; font-size: 9px; padding: 0.28rem 0.18rem; }
-  .navbar-more-button svg { width: 0.65rem; height: 0.65rem; }
-  .navbar-actions { gap: 0.18rem; margin-left: 0.25rem; }
-  .navbar-phone { gap: 0.15rem; margin-right: 0; font-size: 9px; }
-  .navbar-phone svg { width: 0.65rem; height: 0.65rem; }
-  .navbar-socials { gap: 0; }
-  .navbar-social { width: 1.15rem; height: 1.15rem; }
-  .navbar-social svg { width: 0.6rem; height: 0.6rem; }
-  .navbar-ownership, .navbar-contact { font-size: 9px; padding: 0.32rem 0.36rem; }
+.site-main :where(a,button).bg-orange-500.text-white {background-color:var(--brass)}
+.site-main :where(input,select,textarea):not([type=checkbox]):not([type=radio]) {border-radius:.2rem}
+.site-main article:has(.chp-card-media) {border:1px solid var(--hairline)}
+.site-main article [aria-label="Trek details"] span {border-radius:3px}
+.site-main .text-orange-500:not(.fill-orange-500) {color:var(--brass)}
+.site-main .bg-clip-text.text-transparent {background-image:none;color:inherit;-webkit-text-fill-color:currentColor}
+.site-main .chp-gallery nav a {border-radius:3px;box-shadow:none}
+.site-main .chp-gallery header>div {border-radius:0}
+.site-main .chp-gallery nav a:hover {transform:none}
+.site-main .chp-gallery nav a[aria-current] {background:var(--pine);color:white}
+.site-main .chp-gallery nav a:not([aria-current]):hover {background:#ece9de}
+.site-main section:has(>.max-w-3xl) button[aria-expanded] {padding-block:1.45rem}
+.site-main :is(button,a,summary):focus-visible,.chp-nav :focus-visible {outline:2px solid currentColor;outline-offset:4px}
+.chp-nav {box-shadow:none}
+.paper-nav {background:#fcfbf7fa;color:var(--pine);border-color:var(--hairline)}
+.clear-nav {background:transparent;color:#fff;border-color:#ffffff38}
+.chp-nav .navbar-shell {height:4rem;padding-inline:clamp(1.1rem,4vw,5rem)}
+.chp-nav.clear-nav .navbar-shell {height:clamp(4.25rem,6.5vw,5.6rem)}
+.chp-signature {display:inline-flex;align-items:center;gap:.54rem;color:inherit;font:600 2.05rem/1 var(--display);letter-spacing:.095em}
+.chp-signature svg {width:2.7rem}
+.navbar-links {gap:clamp(.05rem,.65vw,1rem)}
+.navbar-links>li>:is(a,button),.navbar-actions a {font-size:.825rem;letter-spacing:.015em;font-weight:450;border-radius:0}
+.navbar-links>li>:is(a,button):hover {background:transparent;text-decoration:underline;text-underline-offset:.5rem}
+.navbar-links [role=menu] {border-radius:.2rem;padding:.7rem .25rem;max-height:calc(100dvh - 7rem);overflow:auto;box-shadow:0 15px 35px #14261e19}
+.navbar-links [role=menuitem] {font-size:.85rem;font-weight:450}
+.navbar-actions .navbar-ownership {background:transparent;color:inherit;border:0;backdrop-filter:none;box-shadow:none}
+.navbar-actions .navbar-contact,.paper-link {background:var(--pine);color:white;padding:.75rem 1.45rem;box-shadow:none}
+.clear-nav .navbar-contact,.paper-link {background:var(--paper);color:var(--ink)}
+.navbar-actions .navbar-contact:hover,.paper-link:hover {background:#dfceab;color:#162c25}
+.chp-drawer {background:var(--paper)}
+.chp-drawer>ul>li>span {color:var(--brass)}
+.chp-drawer>ul>li>ul a {color:var(--ink)}
+.chp-footer {background:#102b26;color:var(--paper)}
+.chp-footer :is(.text-slate-400,.text-slate-500) {color:#c1ccc5}
+.chp-footer a:hover {color:white;text-decoration:underline;text-underline-offset:.25em}
+.chp-footer h3 {font-size:.69rem;letter-spacing:.18em;color:#dbc49e}
+.chp-footer .bg-slate-800 {background:none;border:1px solid #ffffff47}
+.chp-footer .text-green-400 {color:#cfb98e}
+@media (1100px <= width < 1230px) {
+  .chp-nav .navbar-shell {padding-inline:1.25rem}
+  .navbar-links>li>:is(a,button),.navbar-actions a {font-size:.76rem}
+  .navbar-links {gap:.1rem}
+}
+.folio,.vista-foot,.paper-link,.ink-link,.hillside .print span {
+  display:inline-flex;align-items:center;gap:1rem;font-size:.69rem;font-weight:550;line-height:1.5;
+  text-transform:uppercase;letter-spacing:.16em;
+}
+.folio {color:var(--brass);letter-spacing:.235em;margin-bottom:1.15rem}
+.folio:before {content:"";width:2.7rem;height:1px;background:currentColor}
+.paper-link,.ink-link {letter-spacing:.125em;transition:background .25s,color .25s}
+.paper-link {padding:1.05rem 1.65rem;gap:1.7rem}
+.ink-link {border-bottom:1px solid currentColor;padding:.7rem 0;gap:1.2rem}
+.ink-link svg,.paper-link svg,.estate-grid svg,.hillside svg {transition:transform .3s;flex:none}
+:is(.ink-link,.paper-link):hover svg {transform:translateX(.25rem)}
+.estate-grid a:hover svg,.hillside a:hover svg {transform:translate(3px,-3px)}
+.vista,.chp-mast,.visit {position:relative;isolation:isolate;background:#18362f;overflow:hidden;color:#fff}
+.vista {display:flex;align-items:center;min-height:max(620px,100svh);padding:8.5rem 7vw 8rem}
+.vista>img,.chp-mast>img,.print img {object-fit:cover}
+.vista>img {z-index:-3;opacity:0;transition:opacity .85s ease}
+.vista>img.in-view {opacity:1;z-index:-2}
+.vista:before,.chp-mast:before,.visit:before {content:"";position:absolute;inset:0;z-index:-1}
+.vista:before {background:linear-gradient(90deg,#071e1db0,transparent 89%),linear-gradient(180deg,#081d2191,transparent 35%,transparent 60%,#081a1cad)}
+.chp-home .vista h1 {font-size:clamp(4rem,min(7.8vw,12svh),8.8rem);line-height:.98;letter-spacing:-.045em;margin:0 0 2.6rem}
+.vista-copy>div {animation:chapter-in .6s ease-out}
+@keyframes chapter-in {from {opacity:.3;transform:translateY(.5rem)} to {opacity:1;transform:none}}
+:is(.vista,.chp-mast,.enclave-spread,.visit) .folio {color:#f3e2c1}
+.vista-foot {position:absolute;left:7%;right:7%;bottom:clamp(1.3rem,4vh,3.2rem);justify-content:space-between;font-size:.64rem;letter-spacing:.17em}
+.vista-foot a,.vista-picker,.vista-picker button {display:flex;align-items:center;gap:1rem}
+.vista-picker {gap:.6rem}
+.vista-picker span {margin-right:1.1rem}
+.vista-picker button {width:2.85rem;height:2.85rem;justify-content:center;border-radius:50%;border:1px solid #ffffff91;cursor:pointer;transition:background .25s}
+.vista-picker button:hover {background:#fff2}
+.chp-mast {min-height:clamp(25rem,60svh,42rem);display:flex;align-items:flex-end;padding:7rem 7vw clamp(3rem,6vw,6.5rem)}
+.chp-mast>img {z-index:-2;object-position:center 48%}
+.chp-mast:before {background:linear-gradient(0deg,#0b211ec9,transparent 95%),linear-gradient(90deg,#0c201d66,transparent 83%)}
+.chp-mast h1 {font-size:clamp(3.25rem,6.4vw,6.7rem);line-height:1.02;max-width:18ch}
+.chp-mast h1+p {margin-top:1.2rem;line-height:1.65;max-width:36rem;font-size:clamp(.97rem,1.22vw,1.16rem);color:#fffcf5}
+.site-main>.chp-mast:first-child {margin-top:4rem}
+.site-main main:has(>.chp-mast:first-child) {padding-top:4rem}
+.chp-home {color:var(--ink);background:var(--paper)}
+.estate-wrap {width:min(86%,86rem);margin:auto;padding-block:clamp(4rem,7.6vw,8rem)}
+.spread-title,.estate-grid h3,.hillside a:not(.print) {display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.spread-title {align-items:flex-end;margin-bottom:clamp(2rem,3vw,3rem)}
+.chp-home :is(.estate-wrap,.enclave-spread,.visit) h2 {font-size:clamp(2.9rem,5vw,5rem);line-height:1.02;letter-spacing:-.04em}
+.estate-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,2.3vw,2.75rem)}
+.print {position:relative;overflow:hidden;display:block;background:#e2e4da}
+.print img {transition:transform 1s ease}
+a:hover .print img,a.print:hover img {transform:scale(1.04)}
+.estate-grid .print {aspect-ratio:4/5}
+.estate-grid h3 {margin:1.35rem 0 .7rem;font-size:clamp(1.65rem,2.55vw,2.7rem)}
+.estate-grid p,.hillside small {font-size:.94rem;color:#53645c;line-height:1.7;max-width:36ch}
+.enclave-spread {display:grid;grid-template-columns:1.1fr 1fr;background:var(--pine);color:var(--paper)}
+.enclave-spread>div+div {padding:clamp(3rem,6vw,7rem)}
+.enclave-spread h2+p {font-size:1rem;line-height:1.85;color:#e2e7de;margin:1.75rem 0;max-width:42ch}
+.enclave-spread .ink-link {margin:.5rem 1.6rem 0 0}
+.hillside {display:grid;grid-template-columns:1fr 1.05fr;gap:8vw;align-items:center}
+.hillside h2 {margin-bottom:2.4rem}
+.hillside a:not(.print) {border-top:1px solid var(--hairline);padding:1.4rem 0;font:500 clamp(1.6rem,2.2vw,2.25rem)/1.16 var(--display)}
+.hillside a:not(.print):last-child {border-bottom:1px solid var(--hairline)}
+.hillside small {display:block;margin-top:.4rem;font-family:var(--font-geist-sans),sans-serif;font-size:.875rem;font-weight:400;max-width:none}
+.hillside .print {aspect-ratio:4/5}
+.hillside .print span {position:absolute;inset:auto 0 0;padding:5rem 2rem 2rem;color:white;background:linear-gradient(transparent,#101e1bc9)}
+.guest-letter {background:#edebe3}
+.guest-letter article {border:1px solid var(--hairline);border-radius:0;padding:clamp(1.5rem,4vw,3.5rem)}
+.guest-letter article>svg {display:none}
+.guest-letter blockquote {font:italic 500 clamp(1.65rem,2.5vw,2.35rem)/1.25 var(--display);color:var(--pine)}
+.visit {text-align:center;padding:clamp(4rem,7vw,7rem) 1rem;background:var(--pine)}
+.visit h2 {margin-bottom:2rem}
+@media(max-width:760px) {
+ .vista {padding-inline:6vw;min-height:max(36rem,95svh)}
+ .chp-home .vista h1 {font-size:clamp(2.65rem,12.3vw,4.5rem);line-height:1.04}
+ .folio {font-size:.61rem;gap:.75rem;letter-spacing:.18em}
+ .folio:before {width:1.6rem}
+ .vista-foot {left:6%;right:6%}
+ .vista-foot a {font-size:0;gap:0}
+ .vista-picker span {margin-right:.45rem;font-size:.58rem}
+ .chp-mast {padding:6rem 6vw 2.8rem;min-height:25rem}
+ .chp-mast h1 {font-size:clamp(2.5rem,10vw,4.4rem)}
+ .estate-wrap {width:88%}
+ .spread-title {align-items:flex-start;flex-direction:column}
+ .estate-grid,.enclave-spread,.hillside {grid-template-columns:1fr}
+ .estate-grid {gap:2.6rem}
+ .estate-grid .print,.hillside .print,.enclave-spread .print {aspect-ratio:6/5}
+ .enclave-spread>div+div {padding:3.6rem 6vw}
+ .hillside {gap:2.5rem}
+ .hillside h2 {margin-bottom:1.5rem}
+ .hillside a:not(.print) {padding:1rem 0}
+ .estate-grid h3 {font-size:2.1rem;margin-top:1rem}
 }

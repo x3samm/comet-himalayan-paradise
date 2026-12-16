@@ -4,17 +4,17 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SocialBrandIcon } from "@/components/ui/SocialBrandIcon";
+import { Signature } from "@/components/Signature";
 
 const directLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/chp-enclave", label: "Residences" },
 ];
 
-const liveFromGroundLink = { href: "/chp-live-from-the-ground", label: "CHP Live from the Ground" };
+const liveFromGroundLink = { href: "/chp-live-from-the-ground", label: "Field notes" };
 const faqLink = { href: "/faq", label: "FAQ" };
 
 const navGroups = [
@@ -23,18 +23,18 @@ const navGroups = [
     items: [
       { href: "/why-chp", label: "Why Choose CHP" },
       { href: "/chp-enclave", label: "CHP Enclave" },
-      { href: "/accommodation", label: "Homestay" },
-      { href: "/camps", label: "Holiday Camp" },
+      { href: "/accommodation", label: "Places to stay" },
+      { href: "/camps", label: "Holiday camps" },
       { href: "/treks", label: "Treks & Trails" },
       { href: "/experiences", label: "Experiences" },
       { href: "/gallery", label: "CHP Gallery" },
-      { href: "/facilities", label: "Remote Work from himalayas" },
+      { href: "/facilities", label: "Remote work" },
       { href: "/health-retreat-program", label: "Health & Wellness Retreats" },
       { href: "/chp-operations", label: "CHP Shared Services" },
     ],
   },
   {
-    label: "CHP Business Opportunities",
+    label: "Partnerships",
     items: [
       { href: "/chp-biz-partnership", label: "CHP Business Partnership" },
       { href: "/growth-partner", label: "CHP Growth Partnership" },
@@ -47,36 +47,13 @@ const navGroups = [
     ],
   },
   {
-    label: "CHP Social Impact",
+    label: "Community",
     items: [
       { href: "/comet-educational-services", label: "Comet Educational Services" },
       { href: "/purpose-driven-space", label: "CHP Gauseva" },
       { href: "/organic", label: "Himalayan Organic & Herbal Farms" },
       { href: "/sanaatan-isht-dev-sthal", label: "Sanatan Dev Sthal" },
     ],
-  },
-];
-
-const socialLinks = [
-  {
-    href: "https://www.linkedin.com/company/comet-himalayan-paradise/?viewAsMember=true",
-    label: "LinkedIn",
-    brand: "linkedin" as const,
-  },
-  {
-    href: "https://www.instagram.com/chphimalayanparadise/",
-    label: "Instagram",
-    brand: "instagram" as const,
-  },
-  {
-    href: "https://www.youtube.com/@CHP_2316",
-    label: "YouTube",
-    brand: "youtube" as const,
-  },
-  {
-    href: "https://www.facebook.com/profile.php?id=100085187884268",
-    label: "Facebook",
-    brand: "facebook" as const,
   },
 ];
 
@@ -87,7 +64,18 @@ export function Navbar() {
 
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const isLight = scrolled || !isHome;
+  const isLight = scrolled || !isHome || menuOpen;
+
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenGroup(null);
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
@@ -110,15 +98,11 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const navBg = scrolled
-    ? "bg-white/95 backdrop-blur-xl shadow-sm shadow-green-950/10"
-    : isHome
-      ? "bg-transparent"
-      : "bg-white/95 backdrop-blur-xl shadow-sm shadow-green-950/10";
+  const navBg = isLight ? "chp-nav paper-nav" : "chp-nav clear-nav";
 
   const desktopText = isLight
     ? "text-slate-600 hover:text-slate-900"
-    : "text-white/80 hover:text-white hover:bg-white/10";
+    : "text-white hover:text-white hover:bg-white/10";
 
   const desktopLink =
     "px-2 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap transition-all duration-200 hover:bg-black/5";
@@ -142,23 +126,7 @@ export function Navbar() {
             className="flex items-center shrink-0 transition-transform duration-200 hover:scale-[1.02]"
             aria-label="CHP Himalayan Paradise Home"
           >
-            <div
-              className={cn(
-                "p-1.5 rounded-xl transition-all duration-300 flex items-center",
-                isLight
-                  ? "bg-transparent"
-                  : "bg-white/90 backdrop-blur-md shadow-sm border border-white/20"
-              )}
-            >
-              <Image
-                src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/08b454d2-5e62-4605-aee2-8ae096e4718f-chatgpt-image-sep-3-2026-02-41-24-am.webp"
-                alt="CHP Himalayan Paradise"
-                width={166}
-                height={49}
-                className="navbar-logo h-8 sm:h-9 w-auto object-contain"
-                priority
-              />
-            </div>
+            <Signature />
           </Link>
 
           {/* Desktop Navigation */}
@@ -173,8 +141,8 @@ export function Navbar() {
                       desktopLink,
                       pathname === link.href
                         ? isLight
-                          ? "bg-green-900/10 text-green-900 font-semibold"
-                          : "bg-white/20 text-white font-semibold"
+                          ? "text-green-900 underline underline-offset-8"
+                          : "text-white underline underline-offset-8"
                         : desktopText
                     )}
                   >
@@ -196,6 +164,7 @@ export function Navbar() {
                   <li
                     key={group.label}
                     className="relative group"
+                    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpenGroup(null); }}
                     onMouseEnter={() =>
                       setOpenGroup(group.label)
                     }
@@ -221,8 +190,8 @@ export function Navbar() {
                         "flex items-center gap-1",
                         isGroupActive
                           ? isLight
-                            ? "bg-green-900/10 text-green-900 font-semibold"
-                            : "bg-white/20 text-white font-semibold"
+                            ? "text-green-900 underline underline-offset-8"
+                            : "text-white underline underline-offset-8"
                           : desktopText
                       )}
                     >
@@ -262,7 +231,7 @@ export function Navbar() {
                             {item.href ? (
                               <Link
                                 href={item.href}
-                                role="menuitem"
+                                role="menuitem" onClick={() => setOpenGroup(null)}
                                 className="block px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"
                               >
                                 {item.label}
@@ -287,8 +256,8 @@ export function Navbar() {
                     desktopLink,
                     pathname === faqLink.href
                       ? isLight
-                        ? "bg-green-900/10 text-green-900 font-semibold"
-                        : "bg-white/20 text-white font-semibold"
+                        ? "text-green-900 underline underline-offset-8"
+                        : "text-white underline underline-offset-8"
                       : desktopText
                   )}
                 >
@@ -300,37 +269,7 @@ export function Navbar() {
 
           {/* Desktop Actions */}
           <div className="navbar-actions hidden min-[1100px]:flex items-center gap-2.5 shrink-0 ml-3">
-            {/* Social Links */}
-            <div
-              className="navbar-socials flex items-center gap-1"
-              aria-label="CHP social links"
-            >
-              {socialLinks.map(
-                ({ href, label, brand }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    title={label}
-                    className={cn(
-                      "navbar-social inline-flex h-7 w-7 items-center justify-center rounded-full transition-colors",
-                      isLight
-                        ? "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                        : "text-white/80 hover:bg-white/10 hover:text-white"
-                    )}
-                  >
-                    <SocialBrandIcon
-                      name={brand}
-                      className="h-3.5 w-3.5"
-                    />
-                  </a>
-                )
-              )}
-            </div>
-
-            {/* CHP Live from the Ground */}
+            {/* Field notes */}
             <Link
               href={liveFromGroundLink.href}
               className={cn(
@@ -395,7 +334,7 @@ export function Navbar() {
             transition={{
               duration: 0.2,
             }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-[#f8f7f3] px-6 pt-16"
+            className="chp-drawer fixed inset-0 z-40 overflow-y-auto bg-[#f8f7f3] px-6 pt-16"
           >
             <ul className="flex flex-col gap-1 py-6">
               {/* Home + About */}

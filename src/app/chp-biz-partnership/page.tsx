@@ -23,7 +23,7 @@ import {
   Video,
   Waves,
 } from "lucide-react";
-import { Navbar } from "@/components/Navbar";
+
 
 const HEADER_IMAGE =
   "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/public/images/23208c14-1d7f-4885-bafb-052fca139bf4-chp-biz-partnership-under-500kb.webp";
@@ -292,7 +292,7 @@ function SoftCard({
 export default function CHPBizPartnershipPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-900">
-      <Navbar />
+
 
       {/* =========================================================
           HERO

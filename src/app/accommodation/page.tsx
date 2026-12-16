@@ -1,3 +1,4 @@
+import { Masthead } from "@/components/ui/Masthead";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -119,30 +120,8 @@ export default function AccommodationPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative w-full aspect-[3/1] min-h-[320px] overflow-hidden">
-        <Image
-          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/31bf3277-1044-4d6e-95b8-7b996904a4cc-gemini-generated-image-15sib15sib15sib1-1.png"
-          alt="Himalayan Accommodation"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-
-        <div className="absolute inset-0 bg-black/40" />
-
-        <div className="absolute inset-0 flex flex-col items-center px-4 pt-20 sm:px-6 sm:pt-24">
-          <div className="flex w-full flex-col items-center text-center">
-            <p className="translate-y-[0.4cm] rounded-full bg-green-900 px-5 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-white sm:text-sm md:text-base">
-              Homestay
-            </p>
-
-            <p className="mt-4 max-w-xl text-center text-xl font-bold leading-relaxed text-white/90 sm:mt-6 sm:text-2xl md:text-[28px]">
-  Don't just visit the Himalayas — live like you belong here.
-</p>
-          </div>
-        </div>
-      </section>
+      <Masthead category="Hospitality" title="Places to stay"
+        intro="Choose a traditional home, a night under canvas or a cottage in the hills." src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/31bf3277-1044-4d6e-95b8-7b996904a4cc-gemini-generated-image-15sib15sib15sib1-1.png" />
 
       {/* Accommodation cards */}
       <section className="bg-stone-50 py-8">
