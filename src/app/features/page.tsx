@@ -12,7 +12,7 @@ export default function FeaturesPage() {
   return (
     <section className="bg-stone-50 py-20 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader primary eyebrow="Holiday Camp" title="Camp Features" subtitle="Explore the complete range of CHP Holiday Camp features." />
+        <SectionHeader eyebrow="Holiday Camp" title="Camp Features" subtitle="Explore the complete range of CHP Holiday Camp features." />
 
         <StaggerContainer className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" staggerDelay={0.05}>
           {campFeatures.map((feature) => (
@@ -27,7 +27,7 @@ export default function FeaturesPage() {
                     <Image src={feature.image} alt={feature.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain" />
                   )}
                 </div>
-              <h2 className="p-4 text-center font-semibold text-green-950">{feature.title}</h2></article>
+              </article>
             </StaggerItem>
           ))}
         </StaggerContainer>

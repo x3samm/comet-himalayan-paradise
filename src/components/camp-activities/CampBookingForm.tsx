@@ -190,7 +190,9 @@ export default function CampBookingForm({
       termsAccepted: form.termsAccepted,
     };
     try {
-      const response = Response.json({message: "Design preview only. Nothing was sent or saved."}, { status: 403 });
+      const response = await fetch("/api/camp-bookings", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+      });
       const result = await response.json().catch(() => null) as { reference?: string; message?: string } | null;
       if (!response.ok || !result?.reference) throw new Error(result?.message || "We could not save your request. Please try again.");
       setReference(result.reference);
@@ -316,8 +318,8 @@ export default function CampBookingForm({
           </section>
 
           <aside className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-600">Your plan</p><h2 className="mt-2 text-xl font-bold text-slate-900">Request summary</h2>
-            <dl className="mt-5 space-y-4 text-sm"><div><dt className="text-slate-500">Type</dt><dd className="mt-0.5 font-semibold text-slate-800">{form.mode ? form.mode === "stay" ? "Holiday Camp Stay" : "Activities Only" : "Choose a booking type"}</dd></div><div><dt className="text-slate-500">Dates</dt><dd className="mt-0.5 font-semibold text-slate-800">{dates.length ? `${formatDate(dates[0])}${dates.length > 1 ? ` – ${formatDate(dates[dates.length - 1])}` : ""}` : "Not selected"}</dd></div><div><dt className="text-slate-500">Group</dt><dd className="mt-0.5 font-semibold text-slate-800">{Number(form.adults) + Number(form.children)} {Number(form.adults) + Number(form.children) === 1 ? "participant" : "participants"}{form.groupType ? ` · ${form.groupType}` : ""}</dd></div><div><dt className="text-slate-500">Activity selections</dt><dd className="mt-1 space-y-2">{dates.length ? dates.map((date) => { const day = form.selections[date] ?? []; return <p key={date} className="flex justify-between gap-3"><span className="truncate text-slate-600">{formatDate(date)}</span><span className="shrink-0 font-semibold text-slate-800">{day.length} of 6</span></p>; }) : <span className="text-slate-500">Choose dates to begin</span>}</dd></div></dl>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-600">Your plan</p><h2 className="mt-2 text-xl font-bold text-slate-900">Booking summary</h2>
+            <dl className="mt-5 space-y-4 text-sm"><div><dt className="text-slate-500">Type</dt><dd className="mt-0.5 font-semibold text-slate-800">{form.mode ? form.mode === "stay" ? "Holiday Camp Stay" : "Activities Only" : "Choose a booking type"}</dd></div><div><dt className="text-slate-500">Dates</dt><dd className="mt-0.5 font-semibold text-slate-800">{dates.length ? `${formatDate(dates[0])}${dates.length > 1 ? ` – ${formatDate(dates[dates.length - 1])}` : ""}` : "Not selected"}</dd></div><div><dt className="text-slate-500">Group</dt><dd className="mt-0.5 font-semibold text-slate-800">{Number(form.adults) + Number(form.children)} participants{form.groupType ? ` · ${form.groupType}` : ""}</dd></div><div><dt className="text-slate-500">Activity selections</dt><dd className="mt-1 space-y-2">{dates.length ? dates.map((date) => { const day = form.selections[date] ?? []; return <p key={date} className="flex justify-between gap-3"><span className="truncate text-slate-600">{formatDate(date)}</span><span className="shrink-0 font-semibold text-slate-800">{day.length} of 6</span></p>; }) : <span className="text-slate-500">Choose dates to begin</span>}</dd></div></dl>
             <p className="mt-5 border-t border-stone-100 pt-4 text-xs leading-relaxed text-slate-500">Your selections are requests only. CHP will review activity and stay availability before confirming.</p>
           </aside>
         </div>

@@ -58,8 +58,8 @@ export default function DreamSpacesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Explore the collection"
-            title="Explore the concepts"
-            subtitle="These designs illustrate ideas for the site. Ask about the status of a particular space."
+            title="Spaces shaped by place and possibility"
+            subtitle="Discover CHP concepts designed around nature, connection, and the enduring character of the Himalayas."
           />
 
           <div className="mt-12 lg:[&>div>:nth-last-child(2)]:col-start-2">

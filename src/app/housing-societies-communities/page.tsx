@@ -164,7 +164,6 @@ export default function HousingSocietiesCommunitiesPage() {
           className="block h-auto w-full"
         />
       </section>
-      <aside className="chp-note"><strong>For committee members</strong> · Gather likely group sizes and dates, then <a href="/contact">request a proposal</a> covering costs and booking rules for residents.</aside>
 
       <section className="bg-[#e9e7dc] px-5 py-12 sm:px-8 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-6 border-l-2 border-[#c9753e] pl-6 sm:gap-8 sm:pl-9 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">

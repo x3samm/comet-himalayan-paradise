@@ -16,7 +16,10 @@ export function useEnquiry(form: string) {
     try {
       const payload = JSON.stringify(fields);
       if (retry.current.payload !== payload) retry.current = { payload, key: crypto.randomUUID() };
-      const response = Response.json({message: "Design preview only. Nothing was sent or saved."}, { status: 403 });
+      const response = await fetch("/api/enquiries", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...fields, form, idempotencyKey: retry.current.key }),
+      });
       const result = await response.json();
       if (!response.ok || !result.reference) throw new Error(result.message || "Please try again.");
       retry.current = { payload: "", key: "" };

@@ -199,7 +199,7 @@ export default function FacilitiesPage() {
             </p>
 
             <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Remote work in Kumaon
+              Remote Work from Himalayas
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/90 sm:text-base lg:text-lg">
@@ -217,7 +217,7 @@ export default function FacilitiesPage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Remote Work from Himalaya"
-            title="Plan your working stay"
+            title="Work from the Himalaya"
             description="Work. Stay. Breathe. Reconnect."
           />
 
@@ -434,7 +434,7 @@ export default function FacilitiesPage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="For Employers & Organizations"
-            title="Give Your Employees the Opportunity to Plan your working stay"
+            title="Give Your Employees the Opportunity to Work from the Himalaya"
           />
 
           <div className="mx-auto mt-7 max-w-4xl space-y-4 text-sm leading-7 text-slate-600 sm:text-base">

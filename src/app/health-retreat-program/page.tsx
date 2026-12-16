@@ -175,7 +175,6 @@ export default function HealthRetreatProgramPage() {
                     </div>
                 </div>
             </section>
-      <aside className="chp-note"><strong>A possible day</strong> · Morning yoga, an afternoon forest walk and an evening gathering. Confirm dates, facilitator details and suitability with CHP before planning a stay.</aside>
 
             {/* ── Philosophy ── */}
             <section className="bg-white py-16">

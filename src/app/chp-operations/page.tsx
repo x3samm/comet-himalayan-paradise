@@ -150,12 +150,12 @@ export default function CHPOperationsPage() {
               CHP Operations
             </p>
 
-            <h1 className="max-w-full text-[clamp(1.65rem,3.3vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white ">
+            <h1 className="max-w-full text-[clamp(1.65rem,3.3vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white md:whitespace-nowrap">
   CHP Enhancement &amp; Shared Services
 </h1>
 
             <p className="mx-auto mt-5 max-w-3xl text-base font-medium leading-relaxed text-white/90 sm:text-lg">
-             Utilities, upkeep and support at CHP
+             Seamless Operations. Exceptional Himalayan Living.
             </p>
           </div>
         </div>
@@ -172,7 +172,7 @@ export default function CHPOperationsPage() {
             </p>
 
             <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              Who looks after the site?
+              One Integrated Management Framework for the Entire CHP Ecosystem
             </h2>
 
             <div className="mt-7 space-y-5 text-left text-base leading-7 text-slate-600">
@@ -516,5 +516,3 @@ export default function CHPOperationsPage() {
     </main>
   );
 }
-
-export const metadata = { title: "Shared services at CHP" };

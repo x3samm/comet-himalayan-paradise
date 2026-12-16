@@ -132,7 +132,6 @@ export default function HimalayanRiverAdventuresPage() {
           </ScrollReveal>
         </div>
       </section>
-      <aside className="chp-note">Ask about the operating season, meeting point and available activities for your dates. For an overnight stay, see <a href="/treks/ram-ganga-river-camping">river camping</a>.</aside>
 
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">

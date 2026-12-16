@@ -4,7 +4,7 @@ import { CategoryHeroImage } from "@/components/navigation/CategoryHeroImage";
 const retreatSections = [
   {
     id: "cosmic-viewpoint",
-    title: "Himalayan Cosmic Viewpoint",
+    title: "Himalayan Cosmic View point",
     quote: "One Cottage. Infinite Sky. An Unforgettable Himalayan Experience.",
     paragraphs: [
       "CHP Himalayan Cosmic Viewpoint is a unique experiential hospitality concept featuring one exclusive cottage integrated with a dedicated Cosmic Viewpoint setup, designed for guests who want to experience the spectacular Himalayan night sky, stars, planets, constellations, and celestial beauty from a peaceful mountain setting.",
@@ -57,7 +57,6 @@ const retreatSections = [
 export default function MysticalHimalayanRetreatPage() {
   return (
     <main className="bg-stone-50 pt-16 text-slate-800">
-      <h1 className="sr-only">Mountain retreats</h1>
       <header className="relative overflow-hidden bg-green-950">
         <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/ba39c5af-acf6-428c-804f-9038c1a80524-scaled-mystical-himalayan-retreat-panorama.webp" alt="Panoramic view of a mystical Himalayan retreat" />
       </header>
@@ -66,7 +65,7 @@ export default function MysticalHimalayanRetreatPage() {
         <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-9">
           <div className="mb-7 flex items-center gap-4">
             <span className="h-px w-10 bg-orange-500" />
-            <h2 className="text-2xl font-bold text-green-950 sm:text-3xl">Retreat concepts</h2>
+            <h2 className="text-2xl font-bold text-green-950 sm:text-3xl">1. Overview</h2>
           </div>
           <p className="inline-block rounded-full bg-[#e8eee8] px-5 py-3 text-lg italic leading-8 text-green-900">
             &ldquo;A Mystical Escape. A Timeless Himalayan Experience.&rdquo;
@@ -162,5 +161,3 @@ export default function MysticalHimalayanRetreatPage() {
 </main>
   );
 }
-
-export const metadata = { title: "Mountain retreat concepts" };

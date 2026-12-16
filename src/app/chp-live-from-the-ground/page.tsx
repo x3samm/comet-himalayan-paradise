@@ -63,14 +63,6 @@ function VideoFrame({
 }
 
 export default function CHPLiveFromTheGroundPage() {
-  if (!groundCategories.some(category => category.updates.length)) return (
-    <main className="bg-stone-50 px-6 py-32 text-center">
-      <p className="mb-4 text-xs font-bold tracking-widest text-green-800">CHP JOURNAL</p>
-      <h1>From the ground</h1>
-      <p className="mx-auto my-6 max-w-lg text-lg">Our first field notes are still to come. In the meantime, see the site from above or take a closer look at the surrounding hills.</p>
-      <Link className="chp-action" href="/chp-enclave#aerial-tour">Watch the aerial tour</Link>
-      <Link className="block pt-6 underline" href="/gallery">Explore the gallery</Link>
-    </main>);
   const [featuredCategory, ...supportingCategories] = groundCategories;
 
   return (

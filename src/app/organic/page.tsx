@@ -243,7 +243,6 @@ function CheckList({
 export default function OrganicFarmingPage() {
   return (
     <>
-      <h1 className="sr-only">Organic and medicinal farming</h1>
       {/* Hero */}
       <section className="relative w-full overflow-hidden bg-green-950 pt-16">
         <div className="relative aspect-[1000/333] w-full overflow-hidden">
@@ -260,7 +259,6 @@ export default function OrganicFarmingPage() {
           <div className="pointer-events-none absolute inset-0 z-10 bg-black/10" aria-hidden="true" />
         </div>
       </section>
-      <aside className="chp-note"><a href="#what-we-grow">Explore the crops</a> or <a href="/treks/gaushala-and-medicine-farm-visit">plan a farm visit</a>.</aside>
 
       {/* Support (message left, compact QR code right) */}
       <section

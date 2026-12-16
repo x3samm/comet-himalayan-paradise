@@ -11,11 +11,10 @@ import { SocialBrandIcon } from "@/components/ui/SocialBrandIcon";
 
 const directLinks = [
   { href: "/", label: "Home" },
-  { href: "/chp-enclave", label: "CHP Enclave" },
   { href: "/about", label: "About" },
 ];
 
-
+const liveFromGroundLink = { href: "/chp-live-from-the-ground", label: "CHP Live from the Ground" };
 const faqLink = { href: "/faq", label: "FAQ" };
 
 const navGroups = [
@@ -23,36 +22,35 @@ const navGroups = [
     label: "Explore CHP",
     items: [
       { href: "/why-chp", label: "Why Choose CHP" },
-
-      { href: "/second-home", label: "Extended stays" },
-      { href: "/accommodation", label: "Accommodation" },
+      { href: "/chp-enclave", label: "CHP Enclave" },
+      { href: "/accommodation", label: "Homestay" },
       { href: "/camps", label: "Holiday Camp" },
       { href: "/treks", label: "Treks & Trails" },
       { href: "/experiences", label: "Experiences" },
       { href: "/gallery", label: "CHP Gallery" },
-      { href: "/facilities", label: "Remote work" },
+      { href: "/facilities", label: "Remote Work from himalayas" },
       { href: "/health-retreat-program", label: "Health & Wellness Retreats" },
       { href: "/chp-operations", label: "CHP Shared Services" },
     ],
   },
   {
-    label: "Partnerships",
+    label: "CHP Business Opportunities",
     items: [
       { href: "/chp-biz-partnership", label: "CHP Business Partnership" },
       { href: "/growth-partner", label: "CHP Growth Partnership" },
       { href: "/group-ownership-model", label: "Group Ownership Model" },
       { href: "/business-investment", label: "Investment Options" },
       { href: "/dream-spaces", label: "Dream Space" },
-      { href: "/biz-facilities", label: "Business facilities" },
+      { href: "/biz-facilities", label: "Business Facility" },
       { href: "/exclusive-private-spaces", label: "Exclusive Private Spaces" },
-      { href: "/gateways", label: "Ways to partner" },
+      { href: "/gateways", label: "Associate with CHP" },
     ],
   },
   {
-    label: "Social impact",
+    label: "CHP Social Impact",
     items: [
       { href: "/comet-educational-services", label: "Comet Educational Services" },
-      { href: "/purpose-driven-space", label: "Gaushala" },
+      { href: "/purpose-driven-space", label: "CHP Gauseva" },
       { href: "/organic", label: "Himalayan Organic & Herbal Farms" },
       { href: "/sanaatan-isht-dev-sthal", label: "Sanatan Dev Sthal" },
     ],
@@ -61,7 +59,7 @@ const navGroups = [
 
 const socialLinks = [
   {
-    href: "https://www.linkedin.com/company/comet-himalayan-paradise/",
+    href: "https://www.linkedin.com/company/comet-himalayan-paradise/?viewAsMember=true",
     label: "LinkedIn",
     brand: "linkedin" as const,
   },
@@ -332,8 +330,18 @@ export function Navbar() {
               )}
             </div>
 
-
-
+            {/* CHP Live from the Ground */}
+            <Link
+              href={liveFromGroundLink.href}
+              className={cn(
+                "navbar-ownership text-[12px] font-semibold px-3 py-2 rounded-full border whitespace-nowrap transition-all duration-200 hover:shadow-md hover:-translate-y-0.5",
+                isLight
+                  ? "bg-amber-600 hover:bg-amber-700 text-white border-amber-700/20"
+                  : "bg-amber-500/90 hover:bg-amber-500 text-white border-amber-300/30 backdrop-blur-sm"
+              )}
+            >
+              {liveFromGroundLink.label}
+            </Link>
 
             {/* Contact */}
             <Link
@@ -509,7 +517,15 @@ export function Navbar() {
 
             {/* Mobile Actions */}
             <div className="border-t border-slate-100 pt-6 pb-12 flex flex-col gap-3">
-
+              <Link
+                href={liveFromGroundLink.href}
+                onClick={() =>
+                  setMenuOpen(false)
+                }
+                className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3.5 rounded-xl text-center transition-colors"
+              >
+                {liveFromGroundLink.label}
+              </Link>
 
               <Link
                 href="/contact"

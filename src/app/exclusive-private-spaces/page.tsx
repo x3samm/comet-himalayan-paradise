@@ -49,15 +49,15 @@ export default function ExclusivePrivateSpacesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Explore the collection"
-            title="Who is this space for?"
-            subtitle="Compare proposed spaces for your group, or plan an individual working stay."
+            title="A private Himalayan base for your community"
+            subtitle="Discover spaces envisioned around the needs of companies, communities, officers, friends and overseas Indian families, with support from the wider CHP ecosystem."
           />
           <div className="mt-12">
-            {[
-              {title:"Friends and families",items:exclusivePrivateSpaces.filter(x=>/friends|nri/i.test(x.title))},
-              {title:"Companies, societies and officers",items:exclusivePrivateSpaces.filter(x=>!/friends|nri/i.test(x.title)&&x.href!=="/facilities")}
-            ].map(group=><section key={group.title} className="mt-10"><h3 className="mb-5 text-2xl font-semibold">{group.title}</h3><EcosystemGallery items={group.items} layout="dream-spaces"/></section>)}
-            <p className="chp-note">Travelling independently? <Link href="/facilities">Plan a remote working stay</Link></p>
+            <EcosystemGallery
+              items={exclusivePrivateSpaces}
+              layout="dream-spaces"
+              columns={3}
+            />
           </div>
           <div className="mt-14 flex justify-center">
             <Link

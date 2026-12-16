@@ -178,7 +178,7 @@ export default function PartnershipProposalsPage() {
                 <SectionHeader
                     eyebrow="12 Business Opportunities"
                     title="CHP Business Opportunities"
-                    subtitle="Browse the projects selected for partnership discussions. Availability and terms vary by project."
+                    subtitle="Explore the facilities planned across the CHP ecosystem and view the detailed business proposal for each."
                     align="left"
                 />
 
@@ -226,7 +226,7 @@ export default function PartnershipProposalsPage() {
                                             </a>
                                         ) : (
                                             <span className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 italic">
-                                                <a href="/contact" className="underline">Request current details</a>
+                                                Business proposal coming soon
                                             </span>
                                         )}
                                     </div>

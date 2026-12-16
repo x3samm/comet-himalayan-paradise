@@ -6,8 +6,8 @@ import { siteEmails } from "@/lib/siteContact";
 
 const footerLinks = {
   Explore: [
-    { href: "/chp-enclave", label: "CHP Enclave" },
-    { href: "/gateways", label: "Ways to partner" },
+    { href: "/enclave", label: "CHP Enclave" },
+    { href: "/gateways", label: "Associate with CHP" },
     { href: "/camps", label: "Holiday Camps" },
     { href: "/treks", label: "Himalayan Treks" },
     { href: "/accommodation", label: "Accommodation" },
@@ -15,9 +15,9 @@ const footerLinks = {
   ],
 
   Offerings: [
-    { href: "/second-home", label: "Extended stays" },
-    { href: "/facilities", label: "Remote work" },
-    { href: "/purpose-driven-space", label: "Gaushala" },
+    { href: "/second-home", label: "Second Home" },
+    { href: "/facilities", label: "Facilities" },
+    { href: "/purpose-driven-space", label: "Purpose Driven Space" },
     { href: "/business-investment", label: "Business & Investment" },
     { href: "/growth-partner", label: "CHP Growth Partner" },
     { href: "/comet-educational-services", label: "Comet Educational Services" },
@@ -50,7 +50,7 @@ const footerLinks = {
 
 const socials = [
   {
-    href: "https://www.linkedin.com/company/comet-himalayan-paradise/",
+    href: "https://www.linkedin.com/in/ram-datt-bhatt-06122818/",
     label: "LinkedIn",
     brand: "linkedin" as const,
   },
@@ -65,7 +65,7 @@ const socials = [
     brand: "youtube" as const,
   },
   {
-    href: "https://www.facebook.com/profile.php?id=100085187884268",
+    href: "https://www.facebook.com/groups/1844944899612110",
     label: "Facebook",
     brand: "facebook" as const,
   },
@@ -97,7 +97,9 @@ export function Footer() {
             </Link>
 
             <p className="text-slate-400 text-sm leading-relaxed max-w-xs mb-6">
-              Cottages, guided walks and community projects in the Kumaon hills of Uttarakhand.
+              Immersive Himalayan travel experiences — holiday camps, guided
+              treks, wellness retreats, and cultural adventures in the heart of
+              the Indian Himalayas.
             </p>
 
             {/* Contact */}
@@ -106,9 +108,9 @@ export function Footer() {
                 <MapPin className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
 
                 <span className="text-slate-400">
-                  Pathrauli, Pithoragarh,
+                  Pithoragarh,
                   <br />
-                  Uttarakhand 262543, India
+                  Uttarakhand 262501, India
                 </span>
               </li>
 
@@ -190,9 +192,27 @@ export function Footer() {
           </p>
 
           <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/preview-information">Privacy, cookies &amp; terms</Link>
-            <Link href="/chp-live-from-the-ground">CHP journal</Link>
-            <Link href="/contact">Contact CHP</Link>
+            <Link
+              href="#"
+              className="hover:text-slate-300 transition-colors"
+            >
+              Privacy Policy
+            </Link>
+
+            <Link
+              href="#"
+              className="hover:text-slate-300 transition-colors"
+            >
+              Terms of Service
+            </Link>
+
+            <Link
+              href="#"
+              className="hover:text-slate-300 transition-colors"
+            >
+              Cookie Policy
+            </Link>
+            <Link href="/staff" className="hover:text-slate-300 transition-colors">Admin Panel</Link>
           </div>
         </div>
       </div>

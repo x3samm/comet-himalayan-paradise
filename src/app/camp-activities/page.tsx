@@ -1,13 +1,9 @@
-"use client";
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { campActivityGroups } from "@/data/campActivities";
 
 export default function CampActivitiesPage() {
-  const [term,setTerm] = useState("");
-  const matches = campActivityGroups.map(group=>({...group,items: group.items.filter(item=>[item.title,group.title,...item.activities.map(a=>a.title)].join(" ").toLowerCase().includes(term.trim().toLowerCase()))})).filter(group=>group.items.length);
   return (
     <main className="min-h-screen bg-stone-50 text-slate-800">
       <section className="relative isolate flex min-h-[360px] w-full items-center justify-center overflow-hidden bg-slate-900 px-4 py-14 text-white sm:min-h-[420px] sm:px-6 sm:py-16 lg:aspect-[2.81/1] lg:min-h-[430px] lg:px-8 lg:py-20">
@@ -36,8 +32,7 @@ export default function CampActivitiesPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="space-y-10">
-          <div className="mx-auto max-w-xl"><label className="block font-semibold" htmlFor="find-game">Find a session or game</label><input className="mt-2 w-full rounded-xl border border-stone-300 bg-white p-3" id="find-game" type="search" placeholder="Try nature, music or a team game" value={term} onChange={e=>setTerm(e.target.value)}/><p role="status" className="mt-2 text-sm text-slate-600">{matches.length ? matches.reduce((n,g)=>n+g.items.length,0)+" matching sessions" : "No sessions found. Try another word."}</p></div>
-          {matches.map((group) => (
+          {campActivityGroups.map((group) => (
             <div key={group.title} className="scroll-mt-24">
               <div className="mb-5 text-center">
                 <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">

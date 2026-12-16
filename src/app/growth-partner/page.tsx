@@ -344,7 +344,6 @@ export default function GrowthPartnerPage() {
           </div>
         </div>
       </section>
-      <aside className="chp-note"><strong>Considering a referral role?</strong> Review eligibility, qualifying introductions and how incentives are calculated before you <a href="#apply-partner">express interest</a>.</aside>
 
       {/* CHP GROWTH PARTNERSHIP OVERVIEW */}
       <section

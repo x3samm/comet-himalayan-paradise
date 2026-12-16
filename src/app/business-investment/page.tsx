@@ -78,8 +78,33 @@ interface InvestmentMode {
 }
 
 const investmentModes: InvestmentMode[] = [
-  { title: "Plot-Based Investment", highlight:"Land and cottage plans", description:"Request a dated quotation, site plan, ownership documentation, eligibility criteria and the basis of any proposed discount." },
-  { title: "Facility-Based Investment", highlight:"Shared operations", description:"Ask for the full operating agreement and costs before deciding.", bullets:["Who funds construction and maintenance?", "How are expenses and any income allocated?", "What happens if the facility operates at a loss or a partner exits?"] },
+  {
+    title: "Plot-Based Investment",
+    description: (
+      <>
+        CHP offers a range of investment plans <Key>starting from ₹10 lakh</Key>, with attractive{" "}
+        <Key>plot discounts of 30% to 75%</Key>. Higher investments unlock greater discounts, along
+        with privileged access to select CHP experiences.
+      </>
+    ),
+    highlight: "Land Appreciation & Value Growth",
+  },
+  {
+    title: "Facility-Based Investment",
+    description: "Invest in a CHP co-owned facility and enjoy multiple benefits:",
+    bullets: [
+      "30% discount on space",
+      <>
+        <Key>1 plot as a gift</Key> for a personal cottage within the CHP community
+      </>,
+      "Privileged access to all CHP amenities",
+      <>
+        <Key>100% profit share</Key> until the total invested amount is recovered
+      </>,
+      "80% profit share thereafter",
+    ],
+    highlight: "Shared Infrastructure Revenue",
+  },
 ];
 
 /* ────────────────────────────────────────────────────────────────
@@ -153,7 +178,11 @@ export default function BusinessInvestmentPage() {
                 transition={{ duration: 0.5, delay: 0.15 }}
                 className="text-base sm:text-lg text-slate-600 leading-relaxed font-light mb-6 text-justify"
               >
-                Compare <Key>two project models</Key>. Terms depend on the specific proposal. Ask for written details and independent advice. Income and recovery of capital are not guaranteed.</motion.p>
+                CHP offers <Key>two modes of investment</Key> opportunities across cottages,
+                homestays, hospitality, wellness, remote work infrastructure, and tourism-driven
+                businesses. Be a part of a fast-growing Himalayan ecosystem built for sustainable
+                growth, <Key>recurring income</Key>, and long-term value.
+              </motion.p>
 
               {/* Two Modes Cards (light shaded containers) */}
               <div className="space-y-4 mb-6">

@@ -48,9 +48,9 @@ export function CHPEnclaveHero() {
           CHP Enclave
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-white/90 drop-shadow-sm sm:text-base md:text-lg">
-          <b>A second home in the hills of Kumaon</b>
+          <b>Second Home above Clouds.</b>
           <br />
-          <b>Pathrauli, Pithoragarh · Uttarakhand</b>
+          <b>Built for Professionals. Blessed by Himalayas</b>
         </p>
       </motion.div>
     </section>

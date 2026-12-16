@@ -44,7 +44,6 @@ const learningPrograms = [
 export default function HimalayanCreativeLearningDiscoveryCampusPage() {
   return (
     <main className="bg-[#f7f8f2] pt-16 text-slate-800">
-      <h1 className="sr-only">Learning and discovery campus</h1>
       <header className="relative overflow-hidden bg-green-950">
         <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/ead5b592-ca2a-4427-876e-9013592612bc-scaled-creative-learning-and-discovery-space.webp" alt="Creative learning and discovery space in the Himalayas" />
       </header>
@@ -64,7 +63,6 @@ export default function HimalayanCreativeLearningDiscoveryCampusPage() {
             This space covers the business opportunity details for the following retreats
           </p>
         </section>
-      <aside className="chp-note">Exploring a school visit? <a href="/camps">View holiday camps</a> or <a href="/camp-activities">choose learning activities</a>.</aside>
 
         <div className="grid gap-6 lg:grid-cols-2">
           {learningPrograms.map((program, index) => (
@@ -106,5 +104,3 @@ export default function HimalayanCreativeLearningDiscoveryCampusPage() {
 </main>
   );
 }
-
-export const metadata = { title: "Learning and discovery campus" };

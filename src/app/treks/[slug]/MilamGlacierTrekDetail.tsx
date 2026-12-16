@@ -1,5 +1,5 @@
 import { getTrekBookingHref } from "@/lib/trekBooking";
-
+import { MultipleTreksNotice } from "@/components/treks/MultipleTreksNotice";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -16,14 +16,14 @@ import {
   Trees,
 } from "lucide-react";
 import type { Trek } from "@/data/treks";
-
+import { CTABanner } from "@/components/home/CTABanner";
 
 const title = "Milam Glacier Trek";
 const overview =
   "Embark on an extraordinary Himalayan adventure to Milam Glacier, one of the most fascinating high-altitude glacier destinations in Uttarakhand. Trek through remote mountain villages, dramatic valleys, pristine rivers and rugged Himalayan terrain while experiencing the natural beauty and cultural heritage of the Kumaon Himalayas. Discover the remote Himalayan settlement of Milam, enjoy spectacular mountain views and witness the grandeur of the glacier landscape.";
 
 const facts = [
-  ["Duration", "3–4 days (proposed)"],
+  ["Duration", "3-4 Days (proposed)"],
   ["Difficulty", "Challenging - Level 3"],
   ["Trek Distance", "Approximately 50-60 KM round trip (route-dependent)"],
   ["Best Season", "May-June, September-October"],
@@ -147,7 +147,7 @@ export function MilamGlacierTrekDetail({ trek }: { trek: Trek }) {
               <h1 className="max-w-2xl font-serif text-4xl leading-tight text-white sm:text-5xl lg:text-6xl">{title}</h1>
               <p className="mt-4 max-w-xl text-base leading-7 text-white/80 sm:text-lg">Remote Himalayan villages, dramatic valleys and the Milam Glacier landscape.</p>
               <Link href={getTrekBookingHref(trek.id)} className="mt-7 inline-flex min-h-11 w-fit items-center gap-2 bg-[#d99a60] px-5 text-sm font-semibold text-[#14271f] transition-colors hover:bg-[#e6ad78]">
-                Ask about this proposed trek <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                Book This Trek <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -257,10 +257,10 @@ export function MilamGlacierTrekDetail({ trek }: { trek: Trek }) {
 
             <aside id="book-this-trek" className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
               <div className="border border-[#173f32]/10 bg-white p-6 shadow-[0_16px_45px_-35px_rgba(18,61,48,0.55)] sm:p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a6643d]">Trip details</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a6643d]">Book This Trek</p>
                 <h2 className="mt-2 font-serif text-2xl leading-snug text-[#173f32]">{title}</h2>
                 <dl className="mt-6 space-y-3 border-y border-[#173f32]/10 py-5 text-sm">
-                  <div className="flex items-start justify-between gap-4"><dt className="flex items-center gap-1.5 text-[#68756e]"><Clock3 aria-hidden="true" className="h-3.5 w-3.5" /> Proposed duration</dt><dd className="text-right font-medium text-[#26352f]">3–4 days (proposed)</dd></div>
+                  <div className="flex items-start justify-between gap-4"><dt className="flex items-center gap-1.5 text-[#68756e]"><Clock3 aria-hidden="true" className="h-3.5 w-3.5" /> Proposed duration</dt><dd className="text-right font-medium text-[#26352f]">3-4 Days</dd></div>
                   <div className="flex items-start justify-between gap-4"><dt className="text-[#68756e]">Difficulty</dt><dd className="font-medium text-[#26352f]">Challenging - Level 3</dd></div>
                   <div className="flex items-start justify-between gap-4"><dt className="text-[#68756e]">Best season</dt><dd className="max-w-40 text-right font-medium leading-5 text-[#26352f]">May-June, September-October</dd></div>
                 </dl>
@@ -268,9 +268,9 @@ export function MilamGlacierTrekDetail({ trek }: { trek: Trek }) {
                   <ShieldCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#366049]" />
                   <span>Advance booking is essential. Proper acclimatization is essential before proceeding to higher altitudes.</span>
                 </div>
-
+                <MultipleTreksNotice />
                 <Link href={getTrekBookingHref(trek.id)} className="mt-5 block rounded-xl bg-green-900 px-5 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-green-800">
-                  Ask about this proposed trek
+                  Book This Trek
                 </Link>
                 <Link href="/contact" className="mt-3 block rounded-xl border border-green-900/20 px-5 py-3.5 text-center text-sm font-semibold text-green-900 transition-colors hover:bg-green-900/5">
                   Request Custom Itinerary
@@ -280,7 +280,7 @@ export function MilamGlacierTrekDetail({ trek }: { trek: Trek }) {
           </div>
         </section>
       </main>
-
+      <CTABanner />
     </>
   );
 }

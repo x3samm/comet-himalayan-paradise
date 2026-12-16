@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-
+import Image from "next/image";
 import { Star, Quote } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { testimonials } from "@/data/testimonials";
@@ -16,7 +16,7 @@ export default function TestimonialsPage() {
     <main className="pt-20 min-h-screen bg-stone-50">
       <section className="py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader primary
+          <SectionHeader
             eyebrow="Testimonials"
             title="What Travelers Say"
             subtitle="Stories from the mountains — straight from the hearts of those who've been there."
@@ -44,7 +44,13 @@ export default function TestimonialsPage() {
                 {/* Author */}
                 <div className="flex items-center gap-3 mt-6 pt-5 border-t border-slate-100">
                   <div className="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-green-900/10 shrink-0">
-                    <span aria-hidden="true" className="grid h-full place-items-center rounded-full bg-green-100 font-semibold text-green-900">{t.name.split(" ").map(part=>part[0]).join("")}</span>
+                    <Image
+                      src={t.avatar}
+                      alt={t.name}
+                      fill
+                      sizes="48px"
+                      className="object-cover"
+                    />
                   </div>
                   <div>
                     <p className="font-semibold text-slate-800 text-sm">{t.name}</p>

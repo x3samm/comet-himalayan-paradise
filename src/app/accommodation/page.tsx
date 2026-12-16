@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Star } from "lucide-react";
 import { StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
 
 export const metadata: Metadata = {
@@ -152,9 +152,9 @@ export default function AccommodationPage() {
               Accommodation
             </p>
 
-            <h1 className="text-3xl font-bold leading-tight tracking-tight text-slate-800 sm:text-4xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-slate-800 sm:text-4xl">
               Choose How You Stay
-            </h1>
+            </h2>
 
             <p className="mt-3 text-justify text-base leading-relaxed text-slate-600">
               From budget homestays to luxury cottages — every option comes
@@ -192,10 +192,13 @@ export default function AccommodationPage() {
                     <div className="flex flex-col justify-center p-5 lg:p-6">
                       <div className="mb-2 flex items-center gap-3">
                         <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-500">
-                          Rate on request
+                          {stay.priceRange}
                         </span>
 
-
+                        <span className="flex items-center gap-1 text-xs font-semibold text-amber-600">
+                          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                          {stay.rating}
+                        </span>
                       </div>
 
                       <p className="mb-1 text-xs font-bold uppercase tracking-wider text-green-800">

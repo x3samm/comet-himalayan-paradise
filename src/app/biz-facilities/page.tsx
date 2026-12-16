@@ -24,7 +24,7 @@ export default function BizFacilitiesPage() {
       <section className="relative isolate flex min-h-[420px] items-center overflow-hidden bg-green-950 sm:min-h-[460px]">
         <Image
           src={bizFacilitiesHero}
-          alt="CHP Business facilities collection"
+          alt="CHP Himalayan Business Facility collection"
           fill
           priority
           sizes="100vw"
@@ -39,7 +39,7 @@ export default function BizFacilitiesPage() {
           </p>
 
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
-            Business facilities
+            Himalayan Business Facility
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
@@ -56,8 +56,8 @@ export default function BizFacilitiesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="The collection"
-            title="Explore by sector"
-            subtitle="These are proposed concepts. Ask which projects are open to partners."
+            title="Business concepts with a Himalayan setting"
+            subtitle="Explore the facilities envisioned to support memorable, varied experiences across the CHP ecosystem."
           />
 
           {/* 
@@ -74,14 +74,10 @@ export default function BizFacilitiesPage() {
               mt-12
               [&_img]:!object-contain
               [&_img]:!object-center
-
+              xl:[&>div>:nth-last-child(2)]:col-start-2
             "
           >
-            {[
-              {title:"Hospitality and events",items:bizFacilities.filter(x=>/food|restaurant|resort|wedding/i.test(x.title))},
-              {title:"Learning and creative work",items:bizFacilities.filter(x=>/studio|lab|yoga/i.test(x.title))},
-              {title:"Recreation and adventure",items:bizFacilities.filter(x=>!/food|restaurant|resort|wedding|studio|lab|yoga/i.test(x.title))}
-            ].map(group=><section key={group.title} className="mt-10"><h3 className="mb-5 text-2xl font-semibold">{group.title}</h3><EcosystemGallery items={group.items} columns={3}/></section>)}
+            <EcosystemGallery items={bizFacilities} />
           </div>
 
           <nav aria-label="Explore other CHP collections" className="mt-10 flex flex-wrap justify-center gap-3">

@@ -54,7 +54,7 @@ export const dreamSpaces = makeItems([
     "/chp-enclave",
   ],
   [
-    "Himalayan Vineyard Community",
+    "Himalayan Vine Yard Commune",
     "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/comet-education-services/0a7613e0-a0b1-486b-b236-b62b9c66491f-himalayan-vineyard-commune-under-500kb.webp",
     "/personalized-dream-space#vineyard-commune",
   ],
@@ -150,7 +150,7 @@ export const bizFacilities = makeItems([
 
 export const exclusivePrivateSpaces = makeItems([
   [
-    "Remote work",
+    "Himalayan Remote-Work",
     "/images/exclusive-private-spaces/himalayan-remote-work.webp",
     "/facilities",
     "A peaceful Himalayan base for focused work, longer workations, and time in nature for individuals and small teams.",
@@ -168,7 +168,7 @@ export const exclusivePrivateSpaces = makeItems([
     "A shared Himalayan getaway for housing societies and residential communities to gather, unwind, and build memories.",
   ],
   [
-    "Class 1 Officers Enclave",
+    "C1 Officers Enclave",
     "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/e13b10e3-aea8-43a4-81de-3939c37880f5-c1-officers-enclave-table-under-500kb.jpg",
     "/c1-officers-guest-house",
     "An envisioned private enclave for serving and retired Class 1 officers and their families, built around shared interests and mountain living.",

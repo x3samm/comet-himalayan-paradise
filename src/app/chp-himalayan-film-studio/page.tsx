@@ -90,7 +90,6 @@ function Section({
 export default function ChpHimalayanFilmStudioPage() {
   return (
     <main className="min-h-screen bg-stone-50 pt-16">
-      <h1 className="sr-only">Himalayan film studio</h1>
       <header className="relative isolate overflow-hidden bg-green-950">
         <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/4c8e81d4-a9ee-4358-a3dd-21a743cd8e5b-scaled-himalayan-film-studio.webp" alt="Himalayan film studio" />
       </header>
@@ -110,7 +109,6 @@ export default function ChpHimalayanFilmStudioPage() {
             <p className="mt-3 text-sm leading-7 text-slate-600">The proposal highlights mountain landscapes, forests, valleys, villages, rivers, waterfalls, viewpoints, Kumaoni architecture, accommodation, and on-site experiences.</p>
           </div>
         </section>
-      <aside className="chp-note"><strong>For location scouts</strong> · Share the crew size, shoot dates and access requirements. <a href="/contact">Confirm permissions and available facilities</a> before arranging travel.</aside>
 
         <Section eyebrow="Production facilities" title="From first take to final screening">
           <p>The planned studio brings production, creator, post-production, and support spaces together in one facility.</p>
@@ -187,5 +185,3 @@ export default function ChpHimalayanFilmStudioPage() {
 </main>
   );
 }
-
-export const metadata = { title: "Himalayan film studio" };

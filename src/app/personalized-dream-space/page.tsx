@@ -82,11 +82,9 @@ const dreamSpaces = [
 export default function PersonalizedDreamSpacePage() {
   return (
     <main className="bg-stone-50 pt-16 text-slate-800">
-      <h1 className="sr-only">Personalised Dream Space</h1>
       <section className="relative overflow-hidden bg-green-950">
         <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/2056f6b3-7839-4075-9813-7fc3c48a246a-scaled-himalayan-personalized-dream-space.webp" alt="Himalayan personalized dream space" />
       </section>
-      <aside className="chp-note"><a href="#floral-paradise">Flower gardens</a> · <a href="#fruit-orchard">Fruit orchard</a> · <a href="/dream-spaces">All concepts</a></aside>
 
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
         <h2 className="text-2xl font-bold text-green-950 sm:text-3xl">Overview</h2>
@@ -189,5 +187,3 @@ export default function PersonalizedDreamSpacePage() {
 </main>
   );
 }
-
-export const metadata = { title: "Personalised Dream Space" };

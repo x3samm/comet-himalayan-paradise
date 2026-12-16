@@ -143,7 +143,6 @@ export default function C1OfficersGuestHousePage() {
           </ScrollReveal>
         </div>
       </section>
-      <aside className="chp-note">This is a proposed retreat for serving and retired Class 1 officers and their families. <a href="/contact">Ask about current plans and participation</a>.</aside>
 
       <section className="bg-[#e6e8e1] px-5 py-12 sm:px-8 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-6 border-l-2 border-[#c98559] pl-6 sm:gap-8 sm:pl-9 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">

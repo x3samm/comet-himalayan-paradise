@@ -167,7 +167,7 @@ export default function SecondHomePage() {
                         className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-5"
                     >
                         <Home className="w-3.5 h-3.5" />
-                        <span>Stay at CHP</span>
+                        <span>Long-Stay & Second Home Program</span>
                     </motion.div>
 
                     <motion.h1
@@ -176,9 +176,9 @@ export default function SecondHomePage() {
                         transition={{ duration: 0.5, delay: 0.1 }}
                         className="text-white text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight max-w-4xl"
                     >
-                        Extended stays <br />
+                        Your Second Home <br />
                         <span className="bg-gradient-to-r from-emerald-300 to-amber-300 bg-clip-text text-transparent">
-                            in Kumaon
+                            in the Himalayas
                         </span>
                     </motion.h1>
 
@@ -201,7 +201,7 @@ export default function SecondHomePage() {
                             href="#book-stay"
                             className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-7 py-3.5 rounded-full transition-all shadow-lg flex items-center gap-2"
                         >
-                            Request a stay <ArrowRight className="w-4 h-4" />
+                            Book Your Stay <ArrowRight className="w-4 h-4" />
                         </a>
                         <a
                             href="#packages"
@@ -213,12 +213,12 @@ export default function SecondHomePage() {
                 </div>
             </section>
 
-            <p className="chp-note">Interested in owning a cottage? <a href="/chp-enclave">Explore CHP Enclave</a></p>
+            {/* ── Why Second Home at CHP ── */}
             <section className="py-20 lg:py-28 bg-stone-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <SectionHeader
                         eyebrow="Your New Normal"
-                        title="What your stay includes"
+                        title="Why Call CHP Your Second Home"
                         subtitle="Everything a home offers — serenity, meals, community, space to work — nestled at 6,500 feet in the Kumaon Himalayas."
                     />
 

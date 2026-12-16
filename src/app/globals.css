@@ -307,25 +307,3 @@ body {
   .navbar-social svg { width: 0.6rem; height: 0.6rem; }
   .navbar-ownership, .navbar-contact { font-size: 9px; padding: 0.32rem 0.36rem; }
 }
-
-/* Shared reading scale and controls for the personal preview */
-.site-main h1:not(.sr-only) {
-  font-family:var(--font-geist-sans),system-ui,sans-serif;
-  font-size:clamp(2.25rem,5vw,4rem);
-  line-height:1.08;
-  letter-spacing:-.04em;
-  text-wrap:balance;
-  overflow-wrap:anywhere;
-}
-.site-main h2:not(.sr-only) {text-wrap:balance}
-.site-main p {overflow-wrap:anywhere}
-.site-main :where(h1,h2,section,article)[id] {scroll-margin-top:6rem}
-.chp-action {display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:#194b39;color:white;padding:.9rem 1.45rem;border-radius:999px;font-size:1rem;font-weight:600;transition:background .2s}
-.chp-action:hover {background:#0d3428}
-.chp-action.outlined {background:#0b211977;border:1px solid #fff9}
-.chp-action.outlined:hover {background:#0d3428}
-.chp-note {margin:1.25rem auto;max-width:65rem;padding:1.2rem 1.5rem;border-left:3px solid #b48239;background:#f6f3ea;color:#183a30;font-size:1rem;line-height:1.7}
-.chp-note a {text-decoration:underline;text-underline-offset:3px;font-weight:600}
-:focus-visible {outline:3px solid #d39437;outline-offset:4px}
-@media(max-width:600px){.chp-action {width:100%}.site-main input,.site-main textarea,.site-main select {font-size:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}}

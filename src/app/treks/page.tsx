@@ -129,7 +129,7 @@ export default function TreksPage() {
             className="mx-auto mt-5 max-w-2xl text-base font-medium leading-relaxed text-white/90 sm:text-lg"
           >
             <strong className="font-bold text-white">
-              {treks.length} listed routes and activities
+              20+ curated trails
             </strong>{" "}
             from gentle forest walks to epic base camp expeditions — for{" "}
             <strong className="font-bold text-white">

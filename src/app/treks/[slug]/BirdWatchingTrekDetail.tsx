@@ -1,10 +1,10 @@
 import { getTrekBookingHref } from "@/lib/trekBooking";
-
+import { MultipleTreksNotice } from "@/components/treks/MultipleTreksNotice";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock } from "lucide-react";
 import type { Trek } from "@/data/treks";
-
+import { CTABanner } from "@/components/home/CTABanner";
 
 const title = "Bird Watching & Crop Discovery Walk";
 const tagline =
@@ -114,7 +114,7 @@ export function BirdWatchingTrekDetail({ trek }: { trek: Trek }) {
                 href={getTrekBookingHref(trek.id)}
                 className="mt-7 inline-flex min-h-11 w-fit items-center gap-2 bg-[#d99a60] px-5 text-sm font-semibold text-[#14271f] transition-colors hover:bg-[#e6ad78]"
               >
-                Request trek dates <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                Book This Trek <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -140,7 +140,7 @@ export function BirdWatchingTrekDetail({ trek }: { trek: Trek }) {
                   <Fact label="Duration" value="Half Day" />
                   <Fact label="Difficulty" value="Easy" />
                   <Fact label="Indicative Price" value="₹999–₹1,499/person" />
-
+                  <Fact label="Best Season" value="October–June (excluding the monsoon period)" />
                   <Fact label="Age Suitability" value="All age groups, subject to mobility" />
                 </dl>
               </section>
@@ -224,7 +224,7 @@ export function BirdWatchingTrekDetail({ trek }: { trek: Trek }) {
             >
               <div className="border border-[#173f32]/10 bg-white p-6 shadow-[0_16px_45px_-35px_rgba(18,61,48,0.55)] sm:p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a6643d]">
-                  Request trek dates
+                  Book This Trek
                 </p>
                 <h2 className="mt-2 font-serif text-2xl leading-snug text-[#173f32]">
                   {title}
@@ -247,12 +247,12 @@ export function BirdWatchingTrekDetail({ trek }: { trek: Trek }) {
                     </dd>
                   </div>
                 </dl>
-
+                <MultipleTreksNotice />
                 <Link
                   href={getTrekBookingHref(trek.id)}
                   className="mt-5 block rounded-xl bg-green-900 px-5 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-green-800"
                 >
-                  Request trek dates
+                  Book This Trek
                 </Link>
                 <Link
                   href="/contact"
@@ -265,7 +265,7 @@ export function BirdWatchingTrekDetail({ trek }: { trek: Trek }) {
           </div>
         </section>
       </main>
-
+      <CTABanner />
     </>
   );
 }

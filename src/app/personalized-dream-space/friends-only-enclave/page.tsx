@@ -77,7 +77,6 @@ export default function FriendsOnlyEnclavePage() {
           <p className="mt-4 text-xs text-white/60">Concept imagery for illustration.</p>
         </div>
       </section>
-      <aside className="chp-note">Start with the people you want to travel with. <a href="/group-ownership-model">Review how shared ownership works</a> before discussing layouts or availability.</aside>
 
       <section id="the-concept" aria-labelledby="concept-title" className="mx-auto grid max-w-7xl scroll-mt-28 gap-8 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-10">
         <div>

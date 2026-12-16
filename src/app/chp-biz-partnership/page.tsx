@@ -363,7 +363,6 @@ export default function CHPBizPartnershipPage() {
           </div>
         </div>
       </section>
-      <aside className="chp-note"><strong>How would you like to participate?</strong> &nbsp; <a href="#opportunities">Operate a facility</a> · <a href="/business-investment">Explore investment</a> · <a href="/growth-partner">Refer clients</a></aside>
 
       {/* =========================================================
           INTRO
@@ -779,5 +778,3 @@ export default function CHPBizPartnershipPage() {
     </main>
   );
 }
-
-export const metadata = { title: "Business partnerships" };

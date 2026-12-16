@@ -107,11 +107,11 @@ export default function CampsPage() {
           </h1>
 
           <p className={HERO_SUBTITLE_CLASS}>
-            For families, schools and groups
+            DISCOVER → VISIT → EXPERIENCE → RETURN → CONNECT → JOIN → BELONG
           </p>
 
           <p className={HERO_DESCRIPTION_CLASS}>
-            Choose your dates, stay and activities.
+            Adventure. Wellness. Culture. Nature. Your Himalayan Escape, Your Way.
           </p>
         </div>
       </section>
@@ -175,8 +175,8 @@ export default function CampsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Camp Features"
-            title="What to expect at camp"
-            subtitle="Confirm the activities, meals and transfers included in your dates."
+            title="Everything You Could Want"
+            subtitle="A comprehensive camp experience curated for maximum enjoyment and authentic Himalayan immersion."
           />
 
           <StaggerContainer

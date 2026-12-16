@@ -47,11 +47,11 @@ const faqs = [
     a: "Yes, but it must go through legal approval process via DM with proper justification. Here, land conversion procedures must be fulfilled during registration.",
   },
   {
-    q: "Can I book and register on the same visit?",
+    q: "Can we do booking and registration in single trip (without going for advance booking)?",
     a: "Yes, this will be possible after my registration is completed.",
   },
   {
-    q: "What mobile and internet coverage is available?",
+    q: "How good in network connectivity in this location?",
     a: "Airtel and JIO network connectivity will be good in every selected location.",
   },
   {
@@ -75,7 +75,7 @@ const faqs = [
     a: "All cottages will have 24X7 water supply. We are going to setup bore-well hand pump, with a central water system. Each cottage will have its own overhead tanks, which will get common water supply from central unit. Note: there is a government project for extending “Ghat drinking water scheme” to this area. The project is already approved, and work has started. Once this project is operational, we can also request for water supply via same project (if needed and agreed by cottage owners).",
   },
   {
-    q: "Where can I buy groceries?",
+    q: "How about grocery related availability and services?",
     a: "All grocery related items are available in nearest local market (Bungachhina). We will have common watchman who will be employed do basic watchman services. His services can be leveraged for such personal needs as well (with additional predefined service charges for such personal needs). We will maintain list of such additional personal services and charges per request/weekly/monthly basis.",
   },
   {
@@ -152,7 +152,7 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.45, delay: Math.min(index, 4) * 0.04 }}
+      transition={{ duration: 0.45, delay: index * 0.05 }}
       className="border-b border-slate-200 last:border-0"
     >
       <button
@@ -192,19 +192,16 @@ export default function FAQPage() {
     <main className="pt-20 min-h-screen bg-white">
       <section className="py-16 lg:py-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader primary
+          <SectionHeader
             eyebrow="FAQ"
             title="Questions & Answers"
-            subtitle="Find answers by topic, or contact the team about your specific plans."
+            subtitle="Everything you need to know before booking your Himalayan journey."
           />
 
           <div className="mt-12">
-            {[
-            {title:"Visits and camps",items:faqs.slice(0,8)},
-            {title:"Cottages and ownership",items:faqs.slice(8).filter(x=>/plot|cottage|own|registr|loan|land |construction|advance|open area/i.test(x.q))},
-            {title:"Location and services",items:faqs.slice(8).filter(x=>!/plot|cottage|own|registr|loan|land |construction|advance|open area/i.test(x.q))}
-          ].map(group=><section key={group.title} className="mb-10"><h2 className="text-2xl font-semibold text-green-900">{group.title}</h2>{group.items.map((item,i)=><FAQItem key={item.q} q={item.q} a={item.a} index={i}/>)}</section>)}
-          <p className="chp-note">Exploring a business partnership? <a href="/gateways">Compare your options</a></p>
+            {faqs.map((item, i) => (
+              <FAQItem key={item.q} q={item.q} a={item.a} index={i} />
+            ))}
           </div>
         </div>
       </section>

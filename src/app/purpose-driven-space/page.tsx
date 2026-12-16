@@ -88,7 +88,7 @@ const individualBenefits = [
   "80G receipt",
   "Access to certain CHP services",
   "Proposed adjustment of a portion of donation toward a CHP plot",
-  "Access to Comet Guest House in Munsiyari",
+  "Access to Comet Guest House in Munsyari",
   "Opportunity to access land in the Gauseva village for organic farming",
   "Guidance during Uttarakhand trips",
   "Registration privileges for Yoga programmes in Pithoragarh",
@@ -210,7 +210,6 @@ export default function CometGausevaPage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-stone-50 text-slate-800">
-      <h1 className="sr-only">CHP Gaushala</h1>
       {/* HERO */}
       <section className="relative z-0 w-full overflow-hidden bg-white">
         <div className="relative w-full overflow-hidden">

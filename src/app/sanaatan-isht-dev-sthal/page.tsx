@@ -170,7 +170,6 @@ const callsToAction = [
 export default function SanaatanIshtDevSthalPage() {
     return (
         <main className="min-h-screen bg-stone-50 text-slate-800">
-      <h1 className="sr-only">Sanatan Dev Sthal</h1>
 
             {/* ── Hero ── */}
             <section className="relative w-full overflow-hidden bg-amber-950 pt-16">
