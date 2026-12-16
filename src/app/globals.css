@@ -458,3 +458,17 @@ a:hover .print img,a.print:hover img {transform:scale(1.04)}
  .hillside a:not(.print) {padding:1rem 0}
  .estate-grid h3 {font-size:2.1rem;margin-top:1rem}
 }
+.site-main .chp-panorama-title {
+  margin:0 auto;
+  padding:clamp(2.75rem,6vw,5rem) 6vw 0;
+  font-size:clamp(2.45rem,5.5vw,5rem);
+  text-align:center;
+  color:var(--pine);
+}
+@media (max-width:480px) {
+  .vista-picker {gap:.35rem}
+  .vista-picker span {margin-right:.25rem}
+  .vista-picker span:first-child {letter-spacing:.1em}
+  .chp-home .vista h1 {font-size:11.3vw}
+  .vista:before {background:linear-gradient(90deg,#0a2122a6,#0a212233),linear-gradient(180deg,#061e2175,transparent 30%,#081b207d)}
+}

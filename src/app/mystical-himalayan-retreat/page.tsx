@@ -60,6 +60,7 @@ export default function MysticalHimalayanRetreatPage() {
       <header className="relative overflow-hidden bg-green-950">
         <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/ba39c5af-acf6-428c-804f-9038c1a80524-scaled-mystical-himalayan-retreat-panorama.webp" alt="Panoramic view of a mystical Himalayan retreat" />
       </header>
+      <h1 className="chp-panorama-title">Mystical Himalayan Retreat</h1>
 
       <div className="mx-auto max-w-6xl space-y-8 px-5 py-14 sm:px-8 sm:py-20">
         <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-9">

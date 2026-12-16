@@ -7,8 +7,8 @@ import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { albums } from "@/data/gallery";
 
 const scenes = [
-  { photo: albums[0].photos[0], place: "Barabisi", lead: "A slower rhythm", end: "in Kumaon.", action: "Explore CHP", href: "#discover" },
-  { photo: albums[1].photos[0], place: "Munsiyari", lead: "Out on the", end: "high trails.", action: "Find a trek", href: "/treks" },
+  { photo: albums[1].photos[0], place: "Munsiyari", lead: "A slower rhythm", end: "in Kumaon.", action: "Explore CHP", href: "#discover" },
+  { photo: albums[0].photos[3], place: "Barabisi", lead: "On the trails", end: "through the pines.", action: "Find a trek", href: "/treks" },
   { photo: albums[0].photos[11], place: "Around CHP", lead: "A hillside", end: "to call home.", action: "Visit CHP Enclave", href: "/chp-enclave" },
 ];
 

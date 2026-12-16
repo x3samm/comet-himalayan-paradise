@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import { Masthead } from "@/components/ui/Masthead";
+
 import Link from "next/link";
-import { motion } from "framer-motion";
+
 import {
   Laptop,
   Coffee,
@@ -174,41 +175,8 @@ export default function FacilitiesPage() {
       {/* =========================================================
           HERO
           ========================================================= */}
-      <section className="relative mt-[72px] h-[430px] overflow-hidden sm:h-[470px] lg:h-[510px]">
-        <Image
-          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/baa1b671-abe3-4bc1-b818-6cc9500327e8-chp-remote-work-himalayas-header.webp"
-          alt="Remote work from the Himalayas"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-
-        <div className="absolute inset-0 bg-slate-950/35" />
-
-        {/* HERO TEXT — MOVED UP BY 2.5CM */}
-        <div className="absolute inset-0 flex items-center justify-center px-5 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-4xl -translate-y-[2.5cm]"
-          >
-            <p className="mb-4 inline-flex rounded-full bg-green-900/90 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white">
-              Remote Work
-            </p>
-
-            <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Remote Work from Himalayas
-            </h1>
-
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/90 sm:text-base lg:text-lg">
-              Work, live, connect, and recharge in a Himalayan environment
-              designed for the modern remote professional.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <Masthead category="Work & stay" title="Remote work"
+        intro="Plan working days in Kumaon with time for a walk before your first call." src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/baa1b671-abe3-4bc1-b818-6cc9500327e8-chp-remote-work-himalayas-header.webp" />
 
       {/* =========================================================
           01 — WHITE

@@ -178,13 +178,10 @@ export function Navbar() {
                       aria-expanded={
                         openGroup === group.label
                       }
-                      onClick={() =>
-                        setOpenGroup(
-                          openGroup === group.label
-                            ? null
-                            : group.label
-                        )
-                      }
+                      onClick={event => {
+                        const hover = event.detail > 0 && window.matchMedia("(hover: hover)").matches;
+                        setOpenGroup(hover || openGroup !== group.label ? group.label : null);
+                      }}
                       className={cn(
                         desktopLink,
                         "flex items-center gap-1",

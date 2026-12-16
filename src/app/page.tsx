@@ -20,7 +20,7 @@ const choices = [
 const pathways = [
   ["Personal spaces","Orchards, gardens and private retreats","/dream-spaces"],
   ["Hospitality & business","Explore opportunities to host, teach or create","/biz-facilities"],
-  ["Community projects","Education, farming and local traditions","/purpose-driven-space"],
+  ["Community projects","Support the care of abandoned cows","/purpose-driven-space"],
   ["Partnerships","Find your way to work with CHP","/gateways"],
 ];
 
