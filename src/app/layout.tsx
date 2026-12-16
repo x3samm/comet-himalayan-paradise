@@ -15,7 +15,7 @@ const geist = Geist({
 const BASE_URL = "https://www.thehimalayancamp.com";
 const OG_IMAGE = `${BASE_URL}/chp-social.jpg`;
 const HOME_TITLE =
-  "✨ CHP – Comet Himalayan Paradise! Ecosystem - One Destination. Endless Himalayan Experiences. ✨";
+  "CHP Himalayan Paradise | Kumaon, Uttarakhand";
 const HOME_DESCRIPTION =
   "Discover the CHP – Comet Himalayan Paradise ecosystem, bringing together Himalayan cottages, treks, holiday camps, adventure activities, wellness retreats, organic living, and cultural experiences. One destination. Endless Himalayan experiences.";
 
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     "Panchachuli base camp",
     "Nanda Devi trek",
     "Adi Kailash Om Parvat",
-    "Khaliya Top",
+    "Khalia Top",
     "Himalayan camping",
     "wellness retreat Himalayas",
     "yoga Himalayas",
@@ -74,11 +74,11 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
     googleBot: {
-      index: true,
-      follow: true,
+      index: false,
+      follow: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -102,13 +102,13 @@ const jsonLd = {
         "Immersive Himalayan travel experiences — holiday camps, guided treks, wellness retreats, and cultural adventures in the Indian Himalayas.",
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Munsiyari",
+        streetAddress: "Pathrauli", addressLocality: "Pithoragarh",
         addressRegion: "Uttarakhand",
-        postalCode: "262554",
+        postalCode: "262543",
         addressCountry: "IN",
       },
       telephone: "+91-99499-94989",
-      email: siteEmails.structuredData,
+      email: siteEmails.contactPage,
       sameAs: [],
       areaServed: {
         "@type": "Place",
@@ -157,8 +157,9 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col antialiased bg-stone-50 text-slate-800">
         <ScrollProgress />
         <Navbar />
-        <main className="site-main flex-1">{children}</main>
+        <div className="site-main flex-1">{children}</div>
         <Footer />
+        <div className="pointer-events-none fixed bottom-2 left-2 z-50 rounded-full bg-green-950/95 px-3 py-1 text-[11px] font-medium text-white shadow-sm">Design preview · Forms disabled</div>
       </body>
     </html>
   );

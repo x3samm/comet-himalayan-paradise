@@ -147,6 +147,7 @@ export default function HimalayanEnclavesForCompaniesSocietiesPage() {
           </ScrollReveal>
         </div>
       </section>
+      <aside className="chp-note">Looking for options for friends or family? <a href="/exclusive-private-spaces">Compare all private spaces</a>.</aside>
     </main>
   );
 }

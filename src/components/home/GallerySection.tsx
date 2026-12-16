@@ -8,7 +8,7 @@ export function GallerySection() {
   return (
     <section className="bg-white py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader title="CHP Gallery" subtitle="From the hills around CHP to the peaks of Munsyari and the streets of Pithoragarh." />
+        <SectionHeader title="CHP Gallery" subtitle="From the hills around CHP to the peaks of Munsiyari and the streets of Pithoragarh." />
         <div className="mt-9 grid gap-4 md:grid-cols-3">
           {albums.map(({ title, slug, photos }) => (
             <Link key={slug} href={`/gallery#${slug}`}

@@ -37,31 +37,31 @@ interface Tab {
 const tabs: Tab[] = [
   {
     id: "query",
-    label: "Submit Query",
+    label: "General enquiry",
     shortLabel: "Query",
     icon: <MessageSquare className="w-4 h-4" />,
   },
   {
     id: "journey",
-    label: "Plan Your Journey",
+    label: "Plan a visit",
     shortLabel: "Journey",
     icon: <Map className="w-4 h-4" />,
   },
   {
     id: "cottage",
-    label: "Book for Cottage",
+    label: "Cottage enquiry",
     shortLabel: "Cottage",
     icon: <Home className="w-4 h-4" />,
   },
   {
     id: "dreamspace",
-    label: "Book for Dream Space",
+    label: "Dream Space enquiry",
     shortLabel: "Dream Space",
     icon: <Sparkles className="w-4 h-4" />,
   },
   {
     id: "camp",
-    label: "Book for Holiday Camp",
+    label: "Plan a camp",
     shortLabel: "Holiday Camp",
     icon: <Tent className="w-4 h-4" />,
   },
@@ -98,7 +98,7 @@ function SuccessState({ onReset }: { onReset: () => void }) {
   );
 }
 
-/* ─── Tab: Submit Query ──────────────────────────────────────────── */
+/* ─── Tab: General enquiry ──────────────────────────────────────────── */
 function QueryTab() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", query: "" });
   const [submitted, setSubmitted] = useState(false);
@@ -114,7 +114,7 @@ function QueryTab() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <h2 className="text-slate-800 text-xl font-bold mb-1">Submit a Query</h2>
+        <h2 className="text-slate-800 text-xl font-bold mb-1">General enquiry</h2>
         <p className="text-slate-400 text-sm">
           Have a question? Drop us a message and we&apos;ll reply promptly.
         </p>
@@ -157,7 +157,7 @@ function QueryTab() {
   );
 }
 
-/* ─── Tab: Plan Your Journey ─────────────────────────────────────── */
+/* ─── Tab: Plan a visit ─────────────────────────────────────── */
 const journeyInterests = [
   "Homestay",
   "Himalayan Trails",
@@ -188,7 +188,7 @@ function JourneyTab() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <h2 className="text-slate-800 text-xl font-bold mb-1">Plan Your Journey</h2>
+        <h2 className="text-slate-800 text-xl font-bold mb-1">Plan a visit</h2>
         <p className="text-slate-400 text-sm">
           Fill in the details and we&apos;ll craft your perfect Himalayan itinerary.
         </p>
@@ -277,7 +277,7 @@ function JourneyTab() {
   );
 }
 
-/* ─── Tab: Book for Cottage ──────────────────────────────────────── */
+/* ─── Tab: Cottage enquiry ──────────────────────────────────────── */
 const cottageTypes = [
   "Hilltop Cottage",
   "Forest Cottage",
@@ -304,7 +304,7 @@ function CottageTab() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <h2 className="text-slate-800 text-xl font-bold mb-1">Book a Cottage</h2>
+        <h2 className="text-slate-800 text-xl font-bold mb-1">Ask about a cottage</h2>
         <p className="text-slate-400 text-sm">
           Reserve your cosy Himalayan cottage — wake up to mountain views every morning.
         </p>
@@ -394,7 +394,7 @@ function CottageTab() {
   );
 }
 
-/* ─── Tab: Book for Dream Space ──────────────────────────────────── */
+/* ─── Tab: Dream Space enquiry ──────────────────────────────────── */
 const dreamSpaceTypes = [
   "Remote Work Studio",
   "Meditation Retreat",
@@ -422,7 +422,7 @@ function DreamSpaceTab() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <h2 className="text-slate-800 text-xl font-bold mb-1">Book Your Dream Space</h2>
+        <h2 className="text-slate-800 text-xl font-bold mb-1">Discuss a Dream Space</h2>
         <p className="text-slate-400 text-sm">
           Design your ideal Himalayan sanctuary — whether for work, creativity, or deep rest.
         </p>
@@ -529,7 +529,7 @@ function SubmitButton({ loading, label }: { loading: boolean; label: string }) {
 function FooterNote() {
   return (
     <p className="text-slate-400 text-xs text-center">
-      We respond within 24 hours · No spam · Your information is secure
+      Design preview · Forms do not send or store your details
     </p>
   );
 }
@@ -569,10 +569,10 @@ function ContactPageInner() {
             Get in Touch
           </p>
           <h1 className="text-white text-4xl sm:text-5xl font-bold tracking-tight mb-3">
-            Enter the CHP Himalayan Paradise Ecosystem
+            Contact CHP
           </h1>
           <p className="text-white/75 text-base max-w-xl">
-            Your Himalayan Dream Is Closer Than You Think — Connect with CHP Today.
+            Choose a visit, a cottage or a general enquiry below.
           </p>
         </div>
       </section>
@@ -662,7 +662,7 @@ function ContactPageInner() {
                 <div className="flex gap-3">
                   {[
                     { Icon: Share2, label: "Instagram", href: "https://www.instagram.com/chphimalayanparadise/", color: "hover:text-pink-500" },
-                    { Icon: Globe, label: "Facebook", href: "https://www.facebook.com/groups/1844944899612110", color: "hover:text-blue-600" },
+                    { Icon: Globe, label: "Facebook", href: "https://www.facebook.com/profile.php?id=100085187884268", color: "hover:text-blue-600" },
                     { Icon: Video, label: "YouTube", href: "https://www.youtube.com/@CHP_2316", color: "hover:text-red-500" },
                   ].map(({ Icon, label, href, color }) => (
                     <a
@@ -701,7 +701,7 @@ function ContactPageInner() {
                           CHP Himalayan Paradise
                         </p>
                         <p className="text-xs text-slate-500">
-                          Pathrauli, Pithoragarh, Uttarakhand 262543
+                          Site entrance and directions
                         </p>
                       </div>
                     </div>

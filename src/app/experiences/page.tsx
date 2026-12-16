@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -18,6 +18,10 @@ const categories = [
 export default function ExperiencesPage() {
   const [activeCategory, setActiveCategory] = useState("all");
 
+  useEffect(() => {
+    const category = new URLSearchParams(window.location.search).get("category");
+    if (category && categories.some(c => c.value === category)) setActiveCategory(category);
+  }, []);
   const filtered =
     activeCategory === "all"
       ? experiences
@@ -97,7 +101,7 @@ export default function ExperiencesPage() {
                 <button
                   key={category.value}
                   type="button"
-                  onClick={() => setActiveCategory(category.value)}
+                  onClick={() => { setActiveCategory(category.value); window.history.replaceState(null, "", category.value === "all" ? "/experiences" : "/experiences?category="+category.value); }}
                   aria-pressed={isActive}
                   className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
                     isActive

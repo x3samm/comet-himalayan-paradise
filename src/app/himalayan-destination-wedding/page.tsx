@@ -76,6 +76,7 @@ function BulletList({
 export default function HimalayanDestinationWeddingPage() {
   return (
     <main className="min-h-screen bg-stone-50 pt-16">
+      <h1 className="sr-only">Wedding venue proposal</h1>
       <header className="relative isolate overflow-hidden bg-green-950">
         <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/9e0e1f97-789b-4f31-9788-46b6c556901e-scaled-himalayan-destination-wedding.webp" alt="Himalayan destination wedding setting" />
       </header>
@@ -99,6 +100,7 @@ export default function HimalayanDestinationWeddingPage() {
             multiple revenue opportunities throughout the year.
           </p>
         </section>
+      <aside className="chp-note"><strong>Venue proposal</strong> · This page is for potential partners. For an event, <a href="/contact">check venue readiness and dates</a> first.</aside>
 
         <ProposalSection number="02" title="Why Invest in CHP Destination Wedding Centre?">
           <BulletList
@@ -369,3 +371,5 @@ export default function HimalayanDestinationWeddingPage() {
 </main>
   );
 }
+
+export const metadata = { title: "Destination wedding venue proposal" };

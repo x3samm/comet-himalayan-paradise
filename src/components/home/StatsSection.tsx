@@ -4,8 +4,10 @@ import { useRef, useEffect, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 
+import { treks } from "@/data/treks";
+
 const stats = [
-  { value: 20, suffix: "+", label: "Trek Routes", description: "Curated trails across Kumaon Himalayas" },
+  { value: treks.length, suffix: "", label: "Listed routes", description: "Curated trails across Kumaon Himalayas" },
   { value: 5000, suffix: "+", label: "Travelers Hosted", description: "From 30+ countries across the globe" },
   { value: 45, suffix: " Days", label: "Longest Program", description: "Fully customizable multi-week camps" },
   { value: 10, suffix: "+", label: "Years of Excellence", description: "Deep mountain expertise since 2014" },
@@ -61,7 +63,7 @@ export function StatsSection() {
           transition={{ duration: 0.5 }}
           className="text-center text-orange-400 text-xs font-semibold uppercase tracking-[0.2em] mb-4"
         >
-          By the Numbers
+          Since 2014
         </motion.p>
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -70,7 +72,7 @@ export function StatsSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-center text-white text-3xl sm:text-4xl font-bold mb-16"
         >
-          A Decade of Himalayan Adventures
+          CHP in numbers
         </motion.h2>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4">

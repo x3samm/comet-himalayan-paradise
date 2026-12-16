@@ -57,8 +57,8 @@ export default function CHPEnclavePage() {
                 A Mountain Community, Thoughtfully Planned
               </h2>
               <p className="text-slate-600 leading-relaxed text-lg text-justify">
-                CHP Himalayan Paradise Enclave is CHP&apos;s first thoughtfully planned mountain community where nature, comfort, and opportunity come together. Enjoy <Highlight>premium cottages</Highlight>, <Highlight>breathtaking Himalayan views</Highlight>, and a vibrant ecosystem designed for leisure, wellness, remote work, and meaningful living.
-              </p>
+                CHP Enclave is a cottage community taking shape in Pathrauli. Explore the surroundings and ask which cottages and shared services are available today.</p>
+              <div className="mt-6 flex flex-wrap gap-4"><Link className={BUTTON_CLASS} href="/group-ownership-model">Compare shared ownership</Link><Link className={BUTTON_CLASS} href="/contact?tab=cottage">Ask about a site visit</Link></div>
             </ScrollReveal>
 
             <ScrollReveal direction="right">
@@ -120,7 +120,7 @@ export default function CHPEnclavePage() {
               Location Matters
             </h2>
             <p className="max-w-3xl text-slate-600 leading-relaxed text-lg text-justify">
-              Strategically located in the Himalayas with excellent road connectivity, stunning mountain views, and close proximity to the <Highlight>airport, Munsyari, and Adi Kailash</Highlight>—offering the perfect balance of accessibility and serenity.
+              The site is in Pathrauli, Pithoragarh, Uttarakhand. Check the <Link className="underline" href="/gallery#barabisi">site map and photos</Link> before planning your journey. Ask about current road conditions and travel times to Munsiyari or Adi Kailash.
             </p>
           </ScrollReveal>
 
@@ -171,12 +171,12 @@ export default function CHPEnclavePage() {
                 Shared Services
               </h2>
               <p className="text-slate-600 leading-relaxed text-lg text-justify">
-                CHP Himalayan Enclave offers <Highlight>professionally managed shared services</Highlight>, allowing residents to enjoy premium facilities without the burden of individual maintenance. From housekeeping and security to landscaping and common infrastructure, everything is managed by the community.
+                These are planned shared services. Ask which are operating, how costs are shared and who handles upkeep. <Link className="underline" href="/chp-operations">See the management plan</Link>.
               </p>
               <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-1 pl-5 text-sm leading-6 text-slate-600 sm:grid-cols-2 sm:list-disc">
-                <li>Camp fire facility</li>
-                <li>Common Fencing wall</li>
-                <li>24X7 Electricity &amp; water</li>
+                <li>Campfire area</li>
+                <li>Shared perimeter fencing</li>
+                <li>Electricity and water supply</li>
                 <li>Security service</li>
                 <li>CCTV camera</li>
                 <li>Solar lights</li>
@@ -208,11 +208,11 @@ export default function CHPEnclavePage() {
                 CHP Himalayan Enclave is surrounded by some of Uttarakhand&apos;s most revered temples and spiritual destinations, including <Highlight>Adi Kailash, Patal Bhuvaneshwar, Bal Jageshwar, Chandika Ghat, and Narayan Ashram</Highlight>. Experience a perfect blend of peaceful living and year-round spiritual journeys.
               </p>
               <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-1 pl-5 text-sm leading-6 text-slate-600 sm:grid-cols-2 sm:list-disc">
-                <li>Nanda devi</li>
+                <li>Nanda Devi</li>
                 <li>Adi-Kailash</li>
-                <li>Narayan ashram</li>
+                <li>Narayan Ashram</li>
                 <li>Dol Ashram</li>
-                <li>Paataal Bhuvneshwar</li>
+                <li>Patal Bhuvaneshwar</li>
                 <li>Bal Jageshwar</li>
                 <li>Chandika Ghat</li>
                 <li>Dhwaj</li>
@@ -238,7 +238,7 @@ export default function CHPEnclavePage() {
           {/* Book a cottage: centered below the spirituality section */}
           <div className="mt-8 flex justify-center">
             <Link href="/contact?tab=cottage" className={BUTTON_CLASS}>
-              <CalendarCheck className="h-4 w-4" /> Book a Cottage
+              <CalendarCheck className="h-4 w-4" /> Enquire about a cottage
             </Link>
           </div>
         </div>

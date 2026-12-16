@@ -115,24 +115,7 @@ export function TrekBookingForm({ treks, initialSelectedTrekIds }: Props) {
     setRequestKey(idempotencyKey);
     setSubmitting(true);
     try {
-      const response = await fetch("/api/trek-enquiries", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          idempotencyKey,
-          selectedTreks: selectedIds,
-          arrivalDate,
-          departureDate,
-          fullName,
-          email,
-          mobile,
-          country,
-          preferredContactMethod,
-          specialRequests,
-          additionalInformation,
-          consent,
-        }),
-      });
+      const response = Response.json({message: "Design preview only. Nothing was sent or saved."}, { status: 403 });
       const result = (await response.json().catch(() => null)) as EnquiryResponse | null;
       if (!response.ok || !result?.reference) {
         setError(
@@ -203,7 +186,7 @@ export function TrekBookingForm({ treks, initialSelectedTrekIds }: Props) {
           <section className="rounded-2xl border border-[#e0e7e0] bg-white p-4 shadow-sm sm:p-6">
             <SectionHeading
               number="01"
-              title="Choose Your Treks"
+              title="Select one or more treks"
               description="Select one or more experiences. You can add or remove treks before you send your enquiry."
             />
             <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

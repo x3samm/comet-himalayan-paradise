@@ -183,6 +183,7 @@ export default function CorporateGuestHouseRemoteWorkPage() {
         </div>
         <div className="absolute bottom-0 left-0 right-0 hidden h-px bg-white/30 lg:block" />
       </section>
+      <aside className="chp-note">For a team enquiry, include headcount, dates, meeting space and connectivity needs. Travelling alone? <a href="/facilities">Explore remote work stays</a>.</aside>
 
       <section className="bg-[#e6e8e1] px-5 py-12 sm:px-8 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-6 border-l-2 border-[#c98559] pl-6 sm:gap-8 sm:pl-9 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">

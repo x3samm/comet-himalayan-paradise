@@ -199,7 +199,7 @@ export default function GatewaysPage() {
             {/* Ecosystem Gateways Grid */}
             <section id="gateways" className="py-14 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
                 <SectionHeader
-                    eyebrow="Ways to Associate with CHP"
+                    eyebrow="Ways to Ways to partner"
                     title=""
                     subtitle="Discover your own way to associate with CHP Himalayan Paradise — whether you dream of owning a Himalayan second home, building a business, exploring unique experiences, partnering with us or contributing to sustainable Himalayan development."
                 />

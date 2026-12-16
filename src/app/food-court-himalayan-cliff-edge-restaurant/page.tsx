@@ -3,7 +3,7 @@ import { BackToPreviousPage } from "@/components/navigation/BackToPreviousPage";
 import { CategoryHeroImage } from "@/components/navigation/CategoryHeroImage";
 const sections = [
   {
-    title: "6.1 CHP Food Court – Business Summary",
+    title: "CHP Food Court",
     paragraphs: [
       "The CHP Food Court is a vibrant community dining destination within CHP Himalayan Enclave, designed to serve residents, tourists, campers, corporate groups, and event guests with a wide variety of affordable, hygienic, and freshly prepared meals.",
       "Featuring multiple food counters under one roof, the food court offers Indian, Himalayan, regional, and international cuisines, ensuring something for every taste and budget.",
@@ -12,7 +12,7 @@ const sections = [
     ],
   },
   {
-    title: "6.2 Himalayan Cliff Edge Restaurant – Business Summary",
+    title: "Cliff-edge restaurant",
     paragraphs: [
       "The Himalayan Cliff Edge Restaurant is a signature fine-dining destination located on the edge of a scenic Himalayan mountain peak, offering breathtaking panoramic views of the surrounding valleys and snow-capped ranges. Designed to deliver an unforgettable dining experience, the restaurant combines exceptional cuisine, spectacular natural surroundings, and warm Himalayan hospitality, making it a landmark attraction within the CHP Himalayan Enclave.",
       "Serving premium Indian, Himalayan, and international cuisines, the restaurant is expected to attract tourists, weekend travelers, families, corporate groups, and special event guests seeking a unique dining experience. As one of the flagship attractions of the CHP ecosystem, the Himalayan Cliff Edge Restaurant offers strong business potential through destination dining, celebrations, private events, and year-round tourism, creating an attractive long-term investment opportunity.",
@@ -23,6 +23,7 @@ const sections = [
 export default function FoodCourtHimalayanCliffEdgeRestaurantPage() {
   return (
     <main className="bg-stone-50 pt-16 text-slate-800">
+      <h1 className="sr-only">Dining at CHP</h1>
       <header className="relative overflow-hidden bg-green-950">
         <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/fad73fa1-1431-458f-bbc2-98f455c2a8ae-scaled-foodcourt-and-cliff-edge-restaurant.webp" alt="Food court and cliff edge restaurant in the Himalayas" />
       </header>
@@ -30,7 +31,7 @@ export default function FoodCourtHimalayanCliffEdgeRestaurantPage() {
       <div className="mx-auto max-w-5xl space-y-8 px-5 py-12 sm:px-8 sm:py-16">
         <section className="rounded-3xl border border-green-900/10 bg-white p-6 shadow-[0_18px_55px_-38px_rgba(18,61,48,0.45)] sm:p-9">
           <h2 className="mb-5 border-l-4 border-amber-400 pl-4 text-2xl font-bold text-[#173f32] sm:text-3xl">
-            1. Overview
+            Dining concepts
           </h2>
           <p className="rounded-2xl bg-[#f7f8f2] p-5 text-base leading-8 text-stone-600 sm:p-6">
             CHP Community invites individuals, entrepreneurs, and investors to become co-owners of a premium community restaurant located within the Comet Himalayan Paradise ecosystem that has very high business growth opportunity.
@@ -64,3 +65,5 @@ export default function FoodCourtHimalayanCliffEdgeRestaurantPage() {
 </main>
   );
 }
+
+export const metadata = { title: "Food court and cliff-edge restaurant" };

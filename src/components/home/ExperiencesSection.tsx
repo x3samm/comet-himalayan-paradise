@@ -23,8 +23,8 @@ const experiences = [
       "Yoga, meditation, pranayama, and mindfulness in the natural cathedral of the Himalayas.",
     image:
       "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/88d0aea8-8ca9-46d9-8b2d-6bb8d906a95c-wellness-retreat-under-500kb.webp",
-    href: "/experiences",
-    badge: "3–14 Days",
+    href: "/health-retreat-program",
+    badge: "Wellness",
   },
   {
     title: "Wildlife & Nature",
@@ -32,8 +32,8 @@ const experiences = [
       "Birding walks, jungle safaris, night safaris, and wildlife observation with expert naturalists.",
     image:
       "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/14ddf32d-9ae0-4374-ba2a-97138e59261a-wildlife-nature-under-500kb.webp",
-    href: "/experiences",
-    badge: "All Year",
+    href: "/experiences?category=nature",
+    badge: "Nature",
     showCompleteImage: true,
   },
   {
@@ -67,8 +67,7 @@ export function ExperiencesSection() {
 
           {/* Subtitle - One Line */}
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 lg:text-base">
-            Go Beyond Destinations. See the Himalayas. Feel the Himalayas.
-            Discover the Himalayan Experience.
+            Choose a camp, a retreat or a walk through the forest.
           </p>
         </div>
 

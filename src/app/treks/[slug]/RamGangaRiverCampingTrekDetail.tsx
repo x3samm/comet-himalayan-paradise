@@ -1,5 +1,5 @@
 import { getTrekBookingHref } from "@/lib/trekBooking";
-import { MultipleTreksNotice } from "@/components/treks/MultipleTreksNotice";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -9,7 +9,7 @@ import {
   Clock,
   MapPin,
 } from "lucide-react";
-import { CTABanner } from "@/components/home/CTABanner";
+
 
 const title = "Ram Ganga River Camping";
 const tagline =
@@ -167,7 +167,7 @@ export function RamGangaRiverCampingTrekDetail() {
                 href={getTrekBookingHref("ram-ganga-river-camping")}
                 className="mt-7 inline-flex min-h-11 w-fit items-center gap-2 bg-[#d99a60] px-5 text-sm font-semibold text-[#14271f] transition-colors hover:bg-[#e6ad78]"
               >
-                Book This Trek <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                Request trek dates <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -192,7 +192,7 @@ export function RamGangaRiverCampingTrekDetail() {
                 <dl className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                   <Fact label="Duration" value="1 Day – Night" />
                   <Fact label="Difficulty" value="Easy" />
-                  <Fact label="Best Season" value="October–June (excluding the monsoon period)" />
+
                   <Fact
                     label="Age Suitability"
                     value="All age groups, subject to activity and safety requirements"
@@ -313,7 +313,7 @@ export function RamGangaRiverCampingTrekDetail() {
             >
               <div className="border border-[#173f32]/10 bg-white p-6 shadow-[0_16px_45px_-35px_rgba(18,61,48,0.55)] sm:p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a6643d]">
-                  Book This Trek
+                  Request trek dates
                 </p>
                 <h2 className="mt-2 font-serif text-2xl leading-snug text-[#173f32]">
                   {title}
@@ -346,12 +346,12 @@ export function RamGangaRiverCampingTrekDetail() {
                     </dd>
                   </div>
                 </dl>
-                <MultipleTreksNotice />
+
                 <Link
                   href={getTrekBookingHref("ram-ganga-river-camping")}
                   className="mt-5 block rounded-xl bg-green-900 px-5 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-green-800"
                 >
-                  Book This Trek
+                  Request trek dates
                 </Link>
                 <Link
                   href="/contact"
@@ -364,7 +364,7 @@ export function RamGangaRiverCampingTrekDetail() {
           </div>
         </section>
       </main>
-      <CTABanner />
+
     </>
   );
 }

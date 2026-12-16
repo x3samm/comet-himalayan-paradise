@@ -65,6 +65,7 @@ function ProposalSection({
 export default function HimalayanAdventureWorldPage() {
   return (
     <main className="bg-[#f7f8f2] pt-16 text-slate-800">
+      <h1 className="sr-only">Adventure World proposal</h1>
       <header className="relative overflow-hidden bg-green-950">
         <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/360dec10-613e-4398-9f05-d3b4e311267c-scaled-himalayan-adventure-world.webp" alt="Himalayan Adventure World" />
       </header>
@@ -89,6 +90,7 @@ export default function HimalayanAdventureWorldPage() {
             Professional Management · Proven Tourism Potential · Sustainable &amp; Scalable Model
           </p>
         </section>
+      <aside className="chp-note">Explore the proposed facilities below. For participation, see the <a href="/chp-himalayan-adventure-club">Adventure Club</a>.</aside>
 
         <section className="rounded-3xl border border-emerald-900/10 bg-gradient-to-br from-white via-white to-[#f2f5ed] p-6 shadow-[0_18px_55px_-38px_rgba(18,61,48,0.45)] sm:p-9">
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-emerald-800">
@@ -154,3 +156,5 @@ export default function HimalayanAdventureWorldPage() {
 </main>
   );
 }
+
+export const metadata = { title: "Himalayan Adventure World" };

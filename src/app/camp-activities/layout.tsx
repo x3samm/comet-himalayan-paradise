@@ -11,3 +11,5 @@ export default function CampActivitiesLayout({
     </>
   );
 }
+
+export const metadata = {title:"Holiday camp activities"};

@@ -1,11 +1,11 @@
 import { getTrekBookingHref } from "@/lib/trekBooking";
-import { MultipleTreksNotice } from "@/components/treks/MultipleTreksNotice";
+
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { treks, getTrekBySlug } from "@/data/treks";
 import { Clock, MapPin, TrendingUp, Calendar, ArrowLeft, CheckCircle2 } from "lucide-react";
-import { CTABanner } from "@/components/home/CTABanner";
+
 import { VillageHeritageTrekDetail } from "./VillageHeritageTrekDetail";
 import { BirdWatchingTrekDetail } from "./BirdWatchingTrekDetail";
 import { ForestEcosystemTrekDetail } from "./ForestEcosystemTrekDetail";
@@ -529,7 +529,7 @@ export default async function TrekDetailPage({ params }: Props) {
             <div className="lg:col-span-1">
               <div className="sticky top-24 bg-white rounded-2xl shadow-lg p-6 border border-slate-100">
                 <p className="text-orange-500 text-xs font-semibold uppercase tracking-wider mb-1">
-                  Book This Trek
+                  Request trek dates
                 </p>
                 <h3 className="text-slate-800 font-bold text-xl mb-5">
                   {trek.name}
@@ -556,12 +556,12 @@ export default async function TrekDetailPage({ params }: Props) {
                   )}
                 </div>
 
-                <MultipleTreksNotice />
+
                 <Link
                   href={getTrekBookingHref(trek.id)}
                   className="w-full block text-center bg-green-900 hover:bg-green-800 text-white font-semibold py-3.5 rounded-xl transition-colors mb-3"
                 >
-                  Book This Trek
+                  Request trek dates
                 </Link>
                 <Link
                   href="/contact"
@@ -571,7 +571,7 @@ export default async function TrekDetailPage({ params }: Props) {
                 </Link>
 
                 <p className="text-slate-400 text-xs text-center mt-4">
-                  Free consultation · No booking fee
+                  Availability confirmed by CHP · Price on request
                 </p>
               </div>
             </div>
@@ -579,7 +579,7 @@ export default async function TrekDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <CTABanner />
+
     </>
   );
 }

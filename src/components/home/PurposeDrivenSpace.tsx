@@ -11,9 +11,9 @@ import {
 
 const spaces = [
   {
-    title: "Comet Services",
+    title: "Comet Educational Services",
     description:
-      "Concierge support for travel, stay, and on-ground logistics — handled end-to-end by the Comet team.",
+      "Education and mentoring for students from remote communities.",
     image:
       "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/91ae7f82-7142-4620-b99a-76043a52f9fe-education-square.webp",
     href: "/comet-educational-services",

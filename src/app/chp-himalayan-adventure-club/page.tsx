@@ -138,6 +138,7 @@ export default function HimalayanAdventureClubPage() {
           </ScrollReveal>
         </div>
       </section>
+      <aside className="chp-note">For group participation, ask about sessions and dates. Interested in developing facilities? <a href="/chp-himalayan-adventure-world">Explore the Adventure World proposal</a>.</aside>
 
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">

@@ -8,6 +8,16 @@ const supabaseHostname = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseAssetHostname = "gmnnifngyjjksorcziow.supabase.co";
 
 const nextConfig: NextConfig = {
+  // Personal design preview. Never forward enquiries or staff requests to production.
+  async rewrites() {
+    return { beforeFiles: [
+      { source: "/api/:path*", destination: "/preview-disabled" },
+      { source: "/staff/:path*", destination: "/preview-disabled" }
+    ] };
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  },
   turbopack: {
     root: path.resolve(__dirname),
   },

@@ -161,6 +161,7 @@ export default function NriCommunityPage() {
           </div>
         </div>
       </section>
+      <aside className="chp-note"><strong>Planning from abroad?</strong> Include your city, time zone and preferred call window in your <a href="/contact">enquiry</a>.</aside>
 
       <section aria-label="The community at a glance" className="border-b border-[#193e2f]/10 bg-[#edece3]">
         <div className="mx-auto grid max-w-7xl divide-y divide-[#193e2f]/10 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8 lg:px-12">

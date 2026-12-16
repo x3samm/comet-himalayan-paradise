@@ -68,11 +68,7 @@ const timeline = [
     title: "Expansion of CHP Community",
     description:
       <>
-        Driven by the increasing aspiration for peaceful second homes amidst
-        nature, the CHP Community expanded into a vibrant neighborhood of{" "}
-        <Highlight>35–40 cottages</Highlight>, creating an ideal destination
-        for families, retirees, and remote professionals seeking a Himalayan
-        lifestyle.
+        The vision expanded to include a community for families, retirees and people working remotely. <a className="underline" href="/chp-enclave">Explore the site and ask about current availability.</a>
       </>,
   },
   {
@@ -95,7 +91,7 @@ const timeline = [
     description:
       <>
         We launched our first guided trek programs to{" "}
-        <Highlight>Khaliya Top and Chandika Ghat</Highlight>, receiving
+        <Highlight>Khalia Top and Chandika Ghat</Highlight>, receiving
         overwhelmingly positive feedback from our early trekking groups.
       </>,
   },
@@ -114,6 +110,7 @@ const timeline = [
 export default function AboutPage() {
   return (
     <>
+      <h1 className="sr-only">About CHP</h1>
       {/* =====================================================
           HERO
 

@@ -217,6 +217,7 @@ export default function GroupOwnershipPage() {
           </div>
         </div>
       </section>
+      <aside className="chp-note"><strong>Before joining a group</strong> · Compare use dates, maintenance contributions, decision rights, resale conditions and the process for leaving. Request the agreement in writing.</aside>
 
       {/* Overview */}
       <section className="py-12 bg-white">
