@@ -7,7 +7,7 @@ import { reply } from "./guide";
 const subscribe = () => () => {};
 const onPreview = () => window.location.hostname === "comet-himalayan-paradise.netlify.app";
 const server = () => false;
-const topics = ["CHP Enclave", "Second homes", "Location", "Plan a visit", "Pricing", "Contact"];
+const initialTopics = ["CHP Enclave", "Second homes", "Location", "Plan a visit", "Pricing", "Contact"];
 type Turn = ReturnType<typeof reply> & { question: string };
 
 export function ChpChat() {
@@ -15,6 +15,7 @@ export function ChpChat() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
+  const topics = turns.at(-1)?.choices ?? initialTopics;
   const [draft, setDraft] = useState("");
   const trigger = useRef<HTMLButtonElement>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -32,7 +33,7 @@ export function ChpChat() {
   function ask(value:string) {
     const question = value.trim().slice(0,300);
     if (!question) return;
-    setTurns(previous => [...previous.slice(-29), {question, ...reply(question)}]);
+    setTurns(previous => [...previous.slice(-29), {question, ...reply(question,previous.at(-1)?.context)}]);
     setDraft("");
     field.current?.focus({preventScroll:true});
   }
@@ -45,15 +46,15 @@ export function ChpChat() {
     </button>
     {open && <section id="chp-chat" role="dialog" aria-label="CHP guide" className="absolute right-0 bottom-15 flex h-[min(535px,calc(100dvh-7rem))] w-[min(370px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-black/10 bg-chp-cream text-sm shadow-2xl">
       <header className="flex items-center justify-between bg-chp-forest px-5 py-3 text-white">
-        <div><h2 className="text-lg font-semibold">CHP Guide</h2><p className="text-xs text-white/80">Quick answers • English / हिन्दी</p></div>
+        <div><h2 className="text-lg font-semibold">CHP Guide</h2><p className="text-xs text-white/80">Local guide • English / हिन्दी</p></div>
         <button aria-label="Close guide" onClick={close} className="size-9 cursor-pointer rounded-full bg-white/10 text-xl">×</button>
       </header>
       <div role="log" aria-live="polite" ref={log} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 leading-relaxed">
-        <p className="rounded-2xl rounded-bl-sm bg-white p-3 shadow-sm">Welcome to CHP. Are you planning a few days in the mountains or looking for a second home?</p>
+        <p className="rounded-2xl rounded-bl-sm bg-white p-3 shadow-sm">Welcome to CHP! What would you like to know?</p>
         {turns.map(({question,body,href,label},index)=><div key={index} className="space-y-2">
           <p className="ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-sm bg-chp-forest px-3 py-2 break-words text-white">{question}</p>
           <div className="mr-4 rounded-2xl rounded-bl-sm bg-white p-3 shadow-sm">
-            <p>{body}</p><a href={href} target={href.startsWith("https")?"_blank":undefined} rel="noreferrer" className="mt-2 inline-block font-semibold underline underline-offset-4">{label} →</a>
+            <p>{body}</p>{href && <a href={href} target={href.startsWith("https")?"_blank":undefined} rel="noreferrer" className="mt-2 inline-block font-semibold underline underline-offset-4">{label} →</a>}
           </div>
         </div>)}
         <div className="flex flex-wrap gap-2">{topics.map(topic=><button key={topic} onClick={()=>ask(topic)} className="cursor-pointer rounded-full border border-chp-forest/30 px-3 py-2 text-xs font-medium hover:bg-chp-sage">{topic}</button>)}</div>
