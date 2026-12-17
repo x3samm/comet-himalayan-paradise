@@ -38,13 +38,13 @@ export function ChpChat() {
     field.current?.focus({preventScroll:true});
   }
 
-  return <div className="fixed right-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[39] text-chp-forest sm:right-6 sm:bottom-6" onKeyDown={e=>{if(e.key==="Escape" && open) close();}}>
+  return <div className="fixed right-3 bottom-[max(76px,env(safe-area-inset-bottom))] z-[39] text-chp-forest sm:right-6" onKeyDown={e=>{if(e.key==="Escape" && open) close();}}>
     <button type="button" ref={trigger} aria-expanded={open} aria-controls={open?"chp-chat":undefined}
       onClick={()=>setOpen(!open)} className="ml-auto flex cursor-pointer items-center gap-2 rounded-full border border-white/40 bg-chp-forest px-4 py-3 text-sm font-semibold text-white shadow-lg hover:bg-[#225743]">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 0 1-12 8.5L3 21l1.6-5A9 9 0 1 1 21 11Z"/><path d="m6.5 14 4-6 3 4 1.5-2 2.5 4"/></svg>
       {open?"Close chat":"Ask CHP"}
     </button>
-    {open && <section id="chp-chat" role="dialog" aria-label="CHP guide" className="absolute right-0 bottom-15 flex h-[min(535px,calc(100dvh-7rem))] w-[min(370px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-black/10 bg-chp-cream text-sm shadow-2xl">
+    {open && <section id="chp-chat" role="dialog" aria-label="CHP guide" className="absolute right-0 bottom-15 flex h-[min(535px,calc(100dvh-9.5rem))] w-[min(370px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-black/10 bg-chp-cream text-sm shadow-2xl">
       <header className="flex items-center justify-between bg-chp-forest px-5 py-3 text-white">
         <div><h2 className="text-lg font-semibold">CHP Guide</h2><p className="text-xs text-white/80">Local guide • English / हिन्दी</p></div>
         <button aria-label="Close guide" onClick={close} className="size-9 cursor-pointer rounded-full bg-white/10 text-xl">×</button>
