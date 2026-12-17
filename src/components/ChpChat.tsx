@@ -7,7 +7,7 @@ import { reply } from "./guide";
 const subscribe = () => () => {};
 const onPreview = () => window.location.hostname === "comet-himalayan-paradise.netlify.app";
 const server = () => false;
-const initialTopics = ["CHP Enclave", "Second homes", "Location", "Plan a visit", "Pricing", "Contact"];
+const initialTopics = ["CHP Enclave", "Second homes", "Short stay", "Plan a visit", "Pricing", "Contact"];
 type Turn = ReturnType<typeof reply> & { question: string };
 
 export function ChpChat() {
@@ -46,7 +46,7 @@ export function ChpChat() {
     </button>
     {open && <section id="chp-chat" role="dialog" aria-label="CHP guide" className="absolute right-0 bottom-15 flex h-[min(535px,calc(100dvh-9.5rem))] w-[min(370px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-black/10 bg-chp-cream text-sm shadow-2xl">
       <header className="flex items-center justify-between bg-chp-forest px-5 py-3 text-white">
-        <div><h2 className="text-lg font-semibold">CHP Guide</h2><p className="text-xs text-white/80">Local guide • English / हिन्दी</p></div>
+        <div><h2 className="text-lg font-semibold">CHP Guide</h2><p className="text-xs text-white/80">English / हिन्दी</p></div>
         <button aria-label="Close guide" onClick={close} className="size-9 cursor-pointer rounded-full bg-white/10 text-xl">×</button>
       </header>
       <div role="log" aria-live="polite" ref={log} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 leading-relaxed">
