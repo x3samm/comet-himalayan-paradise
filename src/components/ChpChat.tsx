@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { reply } from "./guide";
 
 const subscribe = () => () => {};
-const onPreview = () => window.location.hostname === "comet-himalayan-paradise.netlify.app";
+const onPreview = () => /^(?:deploy-preview-\d+--)?comet-himalayan-paradise\.netlify\.app$/.test(window.location.hostname);
 const server = () => false;
 const initialTopics = ["CHP Enclave", "Second homes", "Short stay", "Plan a visit", "Pricing", "Contact"];
 type Turn = ReturnType<typeof reply> & { question: string };
