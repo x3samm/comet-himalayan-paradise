@@ -1,10 +1,9 @@
 "use client";
 
-import { Masthead } from "@/components/ui/Masthead";
 import { useEnquiry } from "@/lib/useEnquiry";
 
 import { useState, Suspense } from "react";
-
+import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSearchParams } from "next/navigation";
@@ -554,8 +553,29 @@ function ContactPageInner() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────────── */}
-      <Masthead category="Enquiries" title="Contact CHP"
-        intro="Talk to our team about a stay, a second home or a partnership." src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/f1f4b80c-0f19-4c16-8a5c-f462b8487e42-scaled-home-page-image.webp" />
+      <section className="relative h-[45vh] min-h-[340px] overflow-hidden">
+        <Image
+          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/f1f4b80c-0f19-4c16-8a5c-f462b8487e42-scaled-home-page-image.webp"
+          alt="Contact CHP Himalayan Paradise"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70" />
+
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+          <p className="text-orange-400 text-xs font-semibold uppercase tracking-[0.2em] mb-4">
+            Get in Touch
+          </p>
+          <h1 className="text-white text-4xl sm:text-5xl font-bold tracking-tight mb-3">
+            Enter the CHP Himalayan Paradise Ecosystem
+          </h1>
+          <p className="text-white/75 text-base max-w-xl">
+            Your Himalayan Dream Is Closer Than You Think — Connect with CHP Today.
+          </p>
+        </div>
+      </section>
 
       {/* ── Contact section ──────────────────────────────────────── */}
       <section className="py-20 bg-stone-50">

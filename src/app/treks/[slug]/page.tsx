@@ -390,7 +390,7 @@ export default async function TrekDetailPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* Hero */}
-      <section className="relative mt-16 flex items-end min-h-[max(30rem,56svh)] overflow-hidden bg-green-950">
+      <section className="relative h-[55vh] min-h-[420px] overflow-hidden">
         <Image
           src={heroImage}
           alt={
@@ -416,7 +416,7 @@ export default async function TrekDetailPage({ params }: Props) {
           </a>
         )}
 
-        <div className="relative w-full flex flex-col justify-end pt-20 pb-16 px-[7vw] mx-auto">
+        <div className="absolute inset-0 flex flex-col justify-end pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <Link
             href="/treks"
             className="flex items-center gap-2 text-white/70 hover:text-white text-sm mb-6 w-fit transition-colors"

@@ -1,6 +1,5 @@
 "use client";
 
-import { Masthead } from "@/components/ui/Masthead";
 import { useEnquiry } from "@/lib/useEnquiry";
 
 import { FormEvent, useState } from "react";
@@ -212,8 +211,22 @@ export default function CometGausevaPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-stone-50 text-slate-800">
       {/* HERO */}
-      <Masthead category="Community" title="Comet Gauseva Kendra"
-        intro="Help provide food, shelter and care for abandoned cows." src={HEADER_IMAGE} />
+      <section className="relative z-0 w-full overflow-hidden bg-white">
+        <div className="relative w-full overflow-hidden">
+          <img
+            src={HEADER_IMAGE}
+            alt="Comet Gauseva Kendra in the Himalayas"
+            className="block h-auto w-full object-contain object-center"
+            fetchPriority="high"
+            decoding="async"
+          />
+          <div className="absolute inset-0 flex items-center justify-center bg-slate-950/15 px-5 pt-[calc(5rem+1cm)] text-center sm:px-10 sm:pt-[calc(6rem+1cm)]">
+            <p className="max-w-3xl text-base font-semibold leading-snug text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-lg md:text-xl lg:text-2xl">
+              Let&apos;s join hands to provide food, shelter and protection to abandoned cows.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* CHP GAUSEVA KENDRA + SELF-SUSTAINING MODEL */}
       <section className="bg-stone-50 px-5 py-10 sm:px-8 sm:py-12 lg:px-10">

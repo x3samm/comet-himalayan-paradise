@@ -1,9 +1,8 @@
 "use client";
 
-import { Masthead } from "@/components/ui/Masthead";
-
+import Image from "next/image";
 import Link from "next/link";
-
+import { motion } from "framer-motion";
 import {
     Flower2,
     Sun,
@@ -118,8 +117,64 @@ export default function HealthRetreatProgramPage() {
         <main className="min-h-screen bg-white text-slate-800 pt-0 text-justify">
 
             {/* ── Hero ── */}
-            <Masthead category="Wellness" title="Health retreats"
-        intro="Make space for yoga, meditation and time outdoors in the hills of Kumaon." src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/d24cfc6e-0194-484b-b5ad-ddff2560a032-wrt.webp" />
+            <section className="relative mt-[72px] h-[80vh] min-h-[560px] overflow-hidden">
+
+                <Image
+                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/d24cfc6e-0194-484b-b5ad-ddff2560a032-wrt.webp"
+                    alt="Health Retreat Program at CHP"
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="object-cover"
+                />
+
+                {/* No dark overlay */}
+                <div className="absolute inset-0 bg-transparent" />
+
+                <div className="absolute inset-0 flex flex-col items-center px-4 sm:px-6">
+
+                    {/* Hero Badge — POSITION UNCHANGED */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5 }}
+                        className="mb-3 inline-flex translate-y-[1cm] items-center gap-2 rounded-full bg-green-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white"
+                    >
+                        <Flower2 className="w-3.5 h-3.5" />
+                        Spiritual & Wellness Sanctuary
+                    </motion.div>
+
+                    {/* Hero Content — MOVED UP */}
+                    <div className="absolute left-1/2 top-[14%] z-10 flex w-full -translate-x-1/2 flex-col items-center justify-center px-4 text-center sm:top-[14%] md:top-[13%]">
+
+                        <motion.h1
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{
+                                duration: 0.7,
+                                delay: 0.1,
+                            }}
+                            className="text-[32px] font-bold leading-[1.08] tracking-tight text-white sm:text-[42px] md:text-[52px] xl:text-[62px]"
+                        >
+                            Health Retreat Program
+                        </motion.h1>
+
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{
+                                duration: 0.6,
+                                delay: 0.2,
+                            }}
+                            className="mx-auto mt-4 max-w-full whitespace-normal text-xl font-medium leading-relaxed text-white/90 sm:text-2xl lg:whitespace-nowrap"
+                        >
+                            Reconnect with Yourself. Rejuvenate in the Himalayas.
+                        </motion.p>
+
+
+                    </div>
+                </div>
+            </section>
 
             {/* ── Philosophy ── */}
             <section className="bg-white py-16">

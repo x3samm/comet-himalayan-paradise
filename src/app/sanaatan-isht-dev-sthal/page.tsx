@@ -188,7 +188,6 @@ export default function SanaatanIshtDevSthalPage() {
 
                 </div>
             </section>
-      <h1 className="chp-panorama-title">Sanatan Dev Sthal</h1>
 
             {/* ── Support (message left, compact QR code right) ── */}
             <section

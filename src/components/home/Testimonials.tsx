@@ -1,6 +1,6 @@
 "use client";
 
-
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Star, Quote, ArrowRight } from "lucide-react";
@@ -8,18 +8,18 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { testimonials } from "@/data/testimonials";
 
 export function Testimonials() {
-  const featured = testimonials.slice(0, 1);
+  const featured = testimonials.slice(0, 3);
 
   return (
-    <section className="guest-letter py-14 lg:py-20 bg-stone-50">
+    <section className="py-14 lg:py-20 bg-stone-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Guest journal"
+          eyebrow="Testimonials"
           title="What our guests say"
-
+          subtitle="Stories from the mountains — straight from the hearts of those who've been there."
         />
 
-        <div className="mt-8 grid grid-cols-1 max-w-2xl mx-auto gap-6">
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
           {featured.map((t, i) => (
             <motion.article
               key={t.id}
@@ -39,13 +39,19 @@ export function Testimonials() {
               {/* Quote */}
               <Quote className="w-8 h-8 text-green-100 fill-green-100 mb-3" />
               <blockquote className="text-slate-700 text-sm leading-relaxed italic flex-1">
-                &ldquo;{t.content.split(". ")[0]}…&rdquo;
+                &ldquo;{t.content}&rdquo;
               </blockquote>
 
               {/* Author */}
               <div className="flex items-center gap-3 mt-6 pt-5 border-t border-slate-100">
                 <div className="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-green-900/10 shrink-0">
-                  <span aria-hidden="true" className="grid h-full place-items-center rounded-full bg-green-100 font-semibold text-green-900">{t.name.split(" ").map(part=>part[0]).join("")}</span>
+                  <Image
+                    src={t.avatar}
+                    alt={t.name}
+                    fill
+                    sizes="48px"
+                    className="object-cover"
+                  />
                 </div>
                 <div>
                   <p className="font-semibold text-slate-800 text-sm">{t.name}</p>
@@ -63,12 +69,12 @@ export function Testimonials() {
           ))}
         </div>
 
-        <div className="mt-7 text-center">
+        <div className="mt-12 text-center">
           <Link
             href="/testimonials"
             className="inline-flex items-center gap-2 bg-green-900 hover:bg-green-800 text-white font-semibold text-sm px-8 py-3.5 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-green-900/25 hover:-translate-y-0.5"
           >
-            More guest stories
+            Show All
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

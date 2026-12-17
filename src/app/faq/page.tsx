@@ -192,10 +192,10 @@ export default function FAQPage() {
     <main className="pt-20 min-h-screen bg-white">
       <section className="py-16 lg:py-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader primary
+          <SectionHeader
             eyebrow="FAQ"
-            title="Before your visit"
-            subtitle="Answers about travel, stays and mountain living."
+            title="Questions & Answers"
+            subtitle="Everything you need to know before booking your Himalayan journey."
           />
 
           <div className="mt-12">

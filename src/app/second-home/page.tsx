@@ -1,13 +1,13 @@
 "use client";
 
-import { Masthead } from "@/components/ui/Masthead";
 import { useEnquiry } from "@/lib/useEnquiry";
 
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-
+import { motion } from "framer-motion";
 import {
+    Home,
     Wifi,
     Mountain,
     Leaf,
@@ -16,6 +16,7 @@ import {
     BookOpen,
     Users,
     CheckCircle2,
+    ArrowRight,
     Phone,
     Calendar,
     Star,
@@ -148,13 +149,69 @@ export default function SecondHomePage() {
     return (
         <main className="min-h-screen bg-white pt-16">
             {/* ── Hero ── */}
-            <Masthead category="Extended stays" title="A longer stay in Kumaon"
-        intro="Take time to settle in, from a weekend away to a full season in the hills." src="https://duhvjxxyipcfeywsminh.supabase.co/storage/v1/object/public/chp-gallery/barabisi/view-6.webp">
-        <div className="mt-6 flex flex-wrap items-center gap-6">
-          <a className="paper-link" href="#packages">View packages</a>
-          <a className="ink-link" href="#book-stay">Book a stay</a>
-        </div>
-      </Masthead>
+            <section className="relative h-[75vh] min-h-[520px] overflow-hidden">
+                <Image
+                    src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&q=80&auto=format&fit=crop"
+                    alt="CHP Second Home in the Himalayas"
+                    fill
+                    priority
+                    className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/70" />
+
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6">
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5 }}
+                        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-5"
+                    >
+                        <Home className="w-3.5 h-3.5" />
+                        <span>Long-Stay & Second Home Program</span>
+                    </motion.div>
+
+                    <motion.h1
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.1 }}
+                        className="text-white text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight max-w-4xl"
+                    >
+                        Your Second Home <br />
+                        <span className="bg-gradient-to-r from-emerald-300 to-amber-300 bg-clip-text text-transparent">
+                            in the Himalayas
+                        </span>
+                    </motion.h1>
+
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.2 }}
+                        className="mt-5 text-white/75 text-lg max-w-2xl leading-relaxed"
+                    >
+                        Escape the city without leaving your work behind. Curated long-stay packages — from weekend retreats to 90-day Himalayan living programs.
+                    </motion.p>
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.3 }}
+                        className="mt-8 flex flex-wrap gap-4 justify-center"
+                    >
+                        <a
+                            href="#book-stay"
+                            className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-7 py-3.5 rounded-full transition-all shadow-lg flex items-center gap-2"
+                        >
+                            Book Your Stay <ArrowRight className="w-4 h-4" />
+                        </a>
+                        <a
+                            href="#packages"
+                            className="bg-white/10 hover:bg-white/20 text-white font-medium px-7 py-3.5 rounded-full border border-white/30 backdrop-blur-sm transition-all"
+                        >
+                            View Packages
+                        </a>
+                    </motion.div>
+                </div>
+            </section>
 
             {/* ── Why Second Home at CHP ── */}
             <section className="py-20 lg:py-28 bg-stone-50">

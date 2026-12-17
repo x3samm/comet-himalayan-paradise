@@ -1,12 +1,21 @@
 "use client";
 
-import { Masthead } from "@/components/ui/Masthead";
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, Filter } from "lucide-react";
 import { TrekCard } from "@/components/TrekCard";
 import { treks, TrekCategory, Difficulty } from "@/data/treks";
+
+/* =========================================================
+   SHARED HERO TOKENS — MATCH HOMEPAGE
+========================================================= */
+
+const HERO_TITLE_CLASS =
+  "text-[32px] font-bold leading-[1.08] tracking-tight text-white sm:text-[42px] md:text-[52px] xl:text-[62px]";
+
+const HERO_TAG_CLASS =
+  "mb-5 inline-block rounded-full bg-green-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white";
 
 const categories: {
   value: TrekCategory | "all";
@@ -73,8 +82,63 @@ export default function TreksPage() {
       {/* =====================================================
           HERO
       ===================================================== */}
-      <Masthead category="On foot" title="Treks & trails"
-        intro="Walk through Kumaoni villages, follow a forest trail or head for the high passes." src="https://duhvjxxyipcfeywsminh.supabase.co/storage/v1/object/public/chp-gallery/munsyari/view-31.webp" />
+      <section className="relative mt-[64px] flex min-h-[500px] items-center justify-center overflow-hidden bg-black">
+        {/* Hero image */}
+        <div className="absolute inset-0">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage:
+                "url('https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/e789e8ce-790a-4886-9c09-8acc4a666db4-chatgpt-image-sep-3-2026-02-21-06-am.webp')",
+            }}
+          />
+        </div>
+
+        {/* Hero overlay */}
+        <div className="absolute inset-0 bg-black/45" />
+
+        {/* Entire hero text block */}
+        <div className="relative z-10 mx-auto -translate-y-[2.3cm] max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+          {/* Badge */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className={HERO_TAG_CLASS}
+          >
+            Treks and Trails
+          </motion.p>
+
+          {/* Title */}
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className={HERO_TITLE_CLASS}
+          >
+            Walk Beyond the Ordinary.
+            <br />
+            Discover the Himalayas.
+          </motion.h1>
+
+          {/* Description */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mx-auto mt-5 max-w-2xl text-base font-medium leading-relaxed text-white/90 sm:text-lg"
+          >
+            <strong className="font-bold text-white">
+              20+ curated trails
+            </strong>{" "}
+            from gentle forest walks to epic base camp expeditions — for{" "}
+            <strong className="font-bold text-white">
+              every fitness level
+            </strong>{" "}
+            and adventure spirit.
+          </motion.p>
+        </div>
+      </section>
 
       {/* =====================================================
           FILTER BAR

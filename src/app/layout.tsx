@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Cormorant_Garamond } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { siteEmails } from "@/lib/siteContact";
-
-const display = Cormorant_Garamond({
-  variable: "--chp-display",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -155,7 +147,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${display.variable} h-full`}>
+    <html lang="en" className={`${geist.variable} h-full`}>
       <head>
         <script
           type="application/ld+json"
@@ -163,7 +155,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col antialiased bg-stone-50 text-slate-800">
-
+        <ScrollProgress />
         <Navbar />
         <main className="site-main flex-1">{children}</main>
         <Footer />

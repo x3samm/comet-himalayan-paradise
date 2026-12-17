@@ -1,6 +1,5 @@
 "use client";
 
-import { Masthead } from "@/components/ui/Masthead";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,8 +32,57 @@ export default function ExperiencesPage() {
       {/* =====================================================
           HERO
       ===================================================== */}
-      <Masthead category="Discover Kumaon" title="Local experiences"
-        intro="Find a quiet morning in the forest, a day of adventure or an introduction to village life." src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/ab74ec0a-4d09-40a2-b3d5-e249041fed33-chatgpt-image-sep-3-2026-02-25-33-am.webp" />
+      <section className="relative mt-[72px] h-[60vh] min-h-[420px] overflow-hidden bg-black">
+        {/* Hero image */}
+        <Image
+          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/ab74ec0a-4d09-40a2-b3d5-e249041fed33-chatgpt-image-sep-3-2026-02-25-33-am.webp"
+          alt="Himalayan Experiences"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[center_20%]"
+        />
+
+        {/* Hero overlay */}
+        <div className="absolute inset-0 bg-black/45" />
+
+        {/* =================================================
+            ENTIRE TEXT BLOCK
+            Moved upward by 2cm as one unit
+        ================================================= */}
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-start px-4 pt-20 text-center -translate-y-[2cm] sm:px-6 sm:pt-24 md:pt-28 lg:px-8">
+          {/* Badge */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-3 inline-block rounded-full bg-green-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white"
+          >
+            CHP Himalayan Paradise
+          </motion.p>
+
+          {/* Title */}
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="max-w-5xl text-[32px] font-bold leading-[1.08] tracking-tight text-white sm:text-[42px] md:text-[52px] xl:text-[62px]"
+          >
+            Himalayan Experiences
+          </motion.h1>
+
+          {/* Subtitle */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mx-auto mt-3 max-w-3xl text-base font-medium leading-relaxed text-white/90 sm:text-lg"
+          >
+            STAY • EXPLORE • ADVENTURE • WELLNESS • FOOD • CULTURE • LEARN •
+            WORK
+          </motion.p>
+        </div>
+      </section>
 
       {/* =====================================================
           CATEGORY FILTER BAR

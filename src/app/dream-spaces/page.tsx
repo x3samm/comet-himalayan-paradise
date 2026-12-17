@@ -1,8 +1,7 @@
-import { Masthead } from "@/components/ui/Masthead";
 import type { Metadata } from "next";
 import { CategoryPdfLink } from "@/components/navigation/CategoryPdfLink";
 import { BackToPreviousPage } from "@/components/navigation/BackToPreviousPage";
-
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { EcosystemGallery } from "@/components/ecosystem/EcosystemGallery";
@@ -24,8 +23,33 @@ export default function DreamSpacesPage() {
       {/* ============================================================
           HERO
           ============================================================ */}
-      <Masthead category="Personal spaces" title="Gardens & retreats"
-        intro="Find a place for an orchard, a garden or a quiet retreat in the hills." src={dreamSpacesHero} />
+      <section className="relative isolate flex min-h-[420px] items-center overflow-hidden bg-green-950 sm:min-h-[460px]">
+        <Image
+          src={dreamSpacesHero}
+          alt="CHP Himalayan Dream Space collection"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+
+        <div className="absolute inset-0 bg-black/55" />
+
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
+          <p className="mb-5 inline-block rounded-full bg-green-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white">
+            CHP Dream Space
+          </p>
+
+          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
+            Himalayan Dream Space
+          </h1>
+
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
+            Envisioned spaces for garden living, mountain retreats, creativity,
+            and distinctive experiences inspired by Himalayan nature.
+          </p>
+        </div>
+      </section>
 
       {/* ============================================================
           DREAM SPACES COLLECTION

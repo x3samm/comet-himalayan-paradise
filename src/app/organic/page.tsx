@@ -259,7 +259,6 @@ export default function OrganicFarmingPage() {
           <div className="pointer-events-none absolute inset-0 z-10 bg-black/10" aria-hidden="true" />
         </div>
       </section>
-      <h1 className="chp-panorama-title">Organic & medicinal farming</h1>
 
       {/* Support (message left, compact QR code right) */}
       <section

@@ -1,4 +1,3 @@
-import { Masthead } from "@/components/ui/Masthead";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -202,8 +201,41 @@ export default function WhyCHPPage() {
         <main className="min-h-screen bg-stone-50 pt-16">
 
             {/* Hero */}
-            <Masthead category="Our approach" title="Why CHP"
-        intro="Discover how mountain stays, local enterprise and community projects come together." src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/homepage/764956a7-3f03-45a0-82e4-36d68cba3d0c-why-choose-chp-under-500kb.webp" />
+            <section
+                className="relative min-h-[460px] overflow-hidden"
+                style={{
+                    backgroundImage:
+                        "url('https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/homepage/764956a7-3f03-45a0-82e4-36d68cba3d0c-why-choose-chp-under-500kb.webp')",
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                }}
+            >
+                {/* Keep the Himalayan image clearly visible */}
+                <div className="absolute inset-0 bg-black/15" />
+
+                {/* Hero content moved upward */}
+                <div className="relative z-10 flex min-h-[460px] items-center justify-center px-4 sm:px-6 lg:px-8">
+                    <div className="w-full max-w-4xl -translate-y-14 text-center sm:-translate-y-16 md:-translate-y-20">
+
+                        {/* ONLY "WHY CHOOSE US" gets the dark green background */}
+                        <p className="mx-auto mb-5 inline-block rounded-full bg-green-950/95 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.24em] text-orange-300 shadow-lg backdrop-blur-sm">
+                            Why Choose Us
+                        </p>
+
+                        {/* No green background behind the title */}
+                        <h1 className="text-4xl font-bold tracking-tight text-white drop-shadow-lg sm:text-5xl">
+                            Why CHP Himalayan Paradise
+                        </h1>
+
+                        {/* No green background behind the description */}
+                        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white drop-shadow-md">
+                            Join CHP and unlock opportunities in hospitality, tourism,
+                            events, remote work, and sustainable living.
+                        </p>
+
+                    </div>
+                </div>
+            </section>
 
             {/* All Reasons Grid */}
             <section className="py-20 lg:py-28">

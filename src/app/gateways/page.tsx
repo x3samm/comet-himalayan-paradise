@@ -1,10 +1,9 @@
 "use client";
 
-import { Masthead } from "@/components/ui/Masthead";
 import { useEnquiry } from "@/lib/useEnquiry";
 
 import { useState } from "react";
-
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -16,7 +15,7 @@ import {
     Award,
     Heart,
     Handshake,
-
+    Navigation,
     CheckCircle2,
     ArrowRight,
     ArrowLeft,
@@ -157,8 +156,45 @@ export default function GatewaysPage() {
     return (
         <main className="min-h-screen bg-stone-50 text-slate-800 pt-16 text-justify">
             {/* Hero Section */}
-            <Masthead category="Working together" title="Partner with CHP"
-        intro="Explore ways to host guests, build a local business or support a community project." src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/homepage/35824223-1985-4a96-9326-9a020092fcbe-chp-gateways-header-under-500kb.webp" />
+            <section className="relative h-[70vh] min-h-[480px] overflow-hidden">
+                <Image
+                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/homepage/35824223-1985-4a96-9326-9a020092fcbe-chp-gateways-header-under-500kb.webp"
+                    alt="CHP Gateways"
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="object-fill"
+                />
+                <div className="absolute inset-0 bg-black/45" />
+
+                <div className="absolute inset-x-0 bottom-[35%] z-10 flex flex-col items-center px-4 text-center sm:px-6">
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5 }}
+                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-700/60 text-white text-xs font-semibold uppercase tracking-wider mb-5 shadow-lg backdrop-blur-sm"
+                    >
+                        <Navigation className="w-3.5 h-3.5" />
+                        <span>Ecosystem Partnerships & Access</span>
+                    </motion.div>
+
+                    <motion.h1
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.1 }}
+                        className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight"
+                    >
+                        Associate with{" "}
+                        <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300 bg-clip-text text-transparent">
+                            CHP
+                        </span>
+                    </motion.h1>
+                    <p className="mt-5 max-w-3xl text-lg font-medium leading-relaxed text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-xl lg:text-2xl">
+                        Your dream. Your interests. Your way to be part of the Himalayas.
+                    </p>
+
+                </div>
+            </section>
 
             {/* Ecosystem Gateways Grid */}
             <section id="gateways" className="py-14 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
