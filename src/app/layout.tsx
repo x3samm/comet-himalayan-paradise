@@ -1,3 +1,4 @@
+import { ChpChat } from "@/components/ChpChat";
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
@@ -159,6 +160,7 @@ export default function RootLayout({
         <Navbar />
         <main className="site-main flex-1">{children}</main>
         <Footer />
+        <ChpChat />
       </body>
     </html>
   );
