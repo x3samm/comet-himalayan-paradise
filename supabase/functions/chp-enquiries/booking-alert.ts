@@ -1,5 +1,5 @@
 // Booking alerts go to the owner's inbox independently of the public contact link.
-const bookingInbox = "himalayan.paradise@gmail.com";
+const bookingInbox = "himalayan.pradise@gmail.com";
 const apiKey = Deno.env.get("RESEND_API_KEY")?.trim();
 const sender = Deno.env.get("CHP_BOOKING_FROM")?.trim();
 
