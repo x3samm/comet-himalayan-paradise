@@ -7,9 +7,12 @@ import { Star, Quote, ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { testimonials } from "@/data/testimonials";
 import { GuestFeedback } from "./GuestFeedback";
+import { PublishedReviewCard, useGuestReviews } from "./PublishedGuestReviews";
 
 export function Testimonials() {
-  const featured = testimonials.slice(0, 3);
+  const { items } = useGuestReviews();
+  const published = items.slice(0, 3);
+  const featured = testimonials.slice(0, 3 - published.length);
 
   return (
     <section id="guest-feedback" className="scroll-mt-16 py-14 lg:py-20 bg-stone-50">
@@ -21,6 +24,7 @@ export function Testimonials() {
         />
 
         <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {published.map((review, index) => <PublishedReviewCard key={"guest-" + index} review={review} />)}
           {featured.map((t, i) => (
             <motion.article
               key={t.id}

@@ -31,7 +31,8 @@ export function GuestFeedback() {
       const response = await fetch("/api/guest-feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(data), message, requestId: requestId.current }),
+        body: JSON.stringify({ fullName: data.get("fullName"), location: data.get("location"),
+          website: data.get("website"), message, publicationConsent: data.has("publicationConsent"), requestId: requestId.current }),
         signal: AbortSignal.timeout(20000),
       });
       const result = await response.json();
@@ -88,7 +89,7 @@ export function GuestFeedback() {
             <>
               <h2 id="feedback-heading" className="pr-9 text-2xl font-bold text-chp-forest">Share your feedback</h2>
               <p className="mt-2 text-sm leading-6 text-stone-600">
-                Your feedback goes privately to the CHP team. All fields are required.
+                Your feedback goes privately to the CHP team unless you choose to share it publicly. Your name, location and feedback are required.
               </p>
               <form
                 onSubmit={submit}
@@ -110,6 +111,10 @@ export function GuestFeedback() {
                   Your feedback
                   <textarea name="message" placeholder="What did you enjoy? What could we improve?" className={fieldClass + " min-h-28 resize-y"}
                     rows={4} required maxLength={2000} readOnly={status === "sending"} />
+                </label>
+                <label className="flex items-start gap-3 rounded-xl bg-stone-50 p-3 font-normal text-stone-700">
+                  <input type="checkbox" name="publicationConsent" className="mt-1 size-4 shrink-0 accent-green-900" disabled={status === "sending"} />
+                  <span>Allow CHP to publish my name, location and feedback on its website after staff review (optional).</span>
                 </label>
                 <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}

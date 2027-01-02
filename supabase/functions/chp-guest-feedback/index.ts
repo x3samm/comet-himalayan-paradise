@@ -13,9 +13,8 @@ function reply(data: object, status = 200) {
 }
 const fail = (error: string, status = 400) => reply({ error }, status);
 
-async function inbox({ ticket, page }: Record<string, unknown>) {
+async function checkStaff(ticket: unknown): Promise<Response | null> {
   if (typeof ticket !== "string" || !/^[a-f0-9]{64}$/.test(ticket)) return fail("Sign in first.", 401);
-  if (typeof page !== "number" || !Number.isSafeInteger(page) || page < 1 || page > 100000) return fail("Invalid page.");
 
   // Validate the existing staff session on every request. Never return booking data here.
   const session = await fetch(rest + "rpc/chp_panel_feed", {
@@ -26,9 +25,15 @@ async function inbox({ ticket, page }: Record<string, unknown>) {
   if (!session.ok) return fail("Could not check the staff session.", 503);
   const staff = await session.json();
   if (!staff || !Array.isArray(staff.items)) return fail("Sign in first.", 401);
+  return null;
+}
 
+async function inbox({ ticket, page }: Record<string, unknown>) {
+  const denial = await checkStaff(ticket);
+  if (denial) return denial;
+  if (typeof page !== "number" || !Number.isSafeInteger(page) || page < 1 || page > 100000) return fail("Invalid page.");
   const offset = (page - 1) * 20;
-  const list = await fetch(table + "?select=request_id,received_at,full_name,location,message" +
+  const list = await fetch(table + "?select=request_id,received_at,full_name,location,message,publication_consent,published_at" +
     "&order=received_at.desc,request_id.asc&limit=21&offset=" + offset, {
     headers: headers(service), signal: AbortSignal.timeout(5000),
   });
@@ -37,10 +42,37 @@ async function inbox({ ticket, page }: Record<string, unknown>) {
   return reply({ items: rows.slice(0, 20), hasNext: rows.length > 20 });
 }
 
+async function moderate({ ticket, requestId, publish }: Record<string, unknown>) {
+  const denial = await checkStaff(ticket);
+  if (denial) return denial;
+  if (typeof requestId !== "string" || !uuid.test(requestId) || typeof publish !== "boolean") return fail("Invalid review.");
+  // Never modify a private submission into a public one. Consent is immutable.
+  const updated = await fetch(table + "?request_id=eq." + requestId + "&publication_consent=eq.true&select=published_at", {
+    method: "PATCH", headers: { ...headers(service), Prefer: "return=representation" },
+    body: JSON.stringify({ published_at: publish ? new Date().toISOString() : null }), signal: AbortSignal.timeout(6000),
+  });
+  if (!updated.ok) return fail("Could not update the review.", 503);
+  const rows = await updated.json();
+  if (!Array.isArray(rows) || rows.length !== 1) return fail("Review unavailable or not approved for public sharing.", 404);
+  return reply({ published: rows[0].published_at !== null });
+}
+
+async function published({ page }: Record<string, unknown>) {
+  if (typeof page !== "number" || !Number.isSafeInteger(page) || page < 1 || page > 100000) return fail("Invalid page.");
+  const list = await fetch(table + "?select=full_name,location,message&publication_consent=eq.true&published_at=not.is.null" +
+    "&order=published_at.desc,request_id.asc&limit=21&offset=" + ((page - 1) * 20), {
+    headers: headers(service), signal: AbortSignal.timeout(5000),
+  });
+  if (!list.ok) return fail("Reviews are temporarily unavailable.", 503);
+  const rows = await list.json();
+  return reply({ items: rows.slice(0, 20), hasNext: rows.length > 20 });
+}
+
 async function submit(fields: Record<string, unknown>) {
-  const { requestId, fullName, location, message, website } = fields;
+  const { requestId, fullName, location, message, website, publicationConsent } = fields;
   if (typeof requestId !== "string" || !uuid.test(requestId) || website ||
-      Object.keys(fields).some(k => !["requestId", "fullName", "location", "message", "website"].includes(k))) {
+      (publicationConsent !== undefined && typeof publicationConsent !== "boolean") ||
+      Object.keys(fields).some(k => !["requestId", "fullName", "location", "message", "website", "publicationConsent"].includes(k))) {
     return fail("Invalid submission. Refresh the page and try again.");
   }
   if (typeof fullName !== "string" || !fullName.trim() || fullName.length > 120 || /[\r\n]/.test(fullName)) {
@@ -53,19 +85,19 @@ async function submit(fields: Record<string, unknown>) {
     return fail("Enter feedback of up to 2,000 characters.");
   }
   if ([fullName, location, message].some(value => value.includes("\0"))) return fail("Invalid text.");
-  const entry = { request_id: requestId, full_name: fullName.trim(), location: location.trim(), message: message.trim() };
+  const entry = { request_id: requestId, full_name: fullName.trim(), location: location.trim(), message: message.trim(), publication_consent: publicationConsent === true };
   const saved = await fetch(table, {
     method: "POST", headers: headers(service),
     body: JSON.stringify(entry), signal: AbortSignal.timeout(6000),
   });
   if (saved.status === 409) {
     // A lost response may lead to a retry. Do not create a duplicate or overwrite an earlier submission.
-    const prior = await fetch(table + "?select=full_name,location,message&request_id=eq." + requestId, {
+    const prior = await fetch(table + "?select=full_name,location,message,publication_consent&request_id=eq." + requestId, {
       headers: headers(service), signal: AbortSignal.timeout(4000),
     });
     if (!prior.ok) return fail("Please try again.", 503);
     const [row] = await prior.json();
-    if (!row || row.full_name !== entry.full_name || row.location !== entry.location || row.message !== entry.message) {
+    if (!row || row.full_name !== entry.full_name || row.location !== entry.location || row.message !== entry.message || row.publication_consent !== entry.publication_consent) {
       return fail("Your message has changed. Please edit it and try again.", 409);
     }
   } else if (!saved.ok) {
@@ -80,13 +112,16 @@ Deno.serve(async (request) => {
     return fail("Use the live CHP website.", 403);
   }
   const route = new URL(request.url).pathname.split("/").pop();
-  if (route !== "submit" && route !== "staff") return fail("Unknown route.", 404);
+  if (route !== "submit" && route !== "staff" && route !== "moderate" && route !== "published") return fail("Unknown route.", 404);
   try {
     const body = await readLimitedBody(request, 14000);
     if (body === null) return fail("Feedback is too long.", 413);
     const fields = JSON.parse(body);
     if (!fields || typeof fields !== "object" || Array.isArray(fields)) return fail("Invalid submission.");
-    return await (route === "submit" ? submit(fields) : inbox(fields));
+    if (route === "submit") return await submit(fields);
+    if (route === "staff") return await inbox(fields);
+    if (route === "moderate") return await moderate(fields);
+    return await published(fields);
   } catch (err) {
     if (err instanceof SyntaxError) return fail("Invalid submission.");
     return fail("Feedback is temporarily unavailable.", 503);

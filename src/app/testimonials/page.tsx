@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Star, Quote } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { testimonials } from "@/data/testimonials";
+import { AllPublishedGuestReviews } from "@/components/home/PublishedGuestReviews";
 
 export const metadata: Metadata = {
   title: "Testimonials",
@@ -22,6 +23,7 @@ export default function TestimonialsPage() {
             subtitle="Stories from the mountains — straight from the hearts of those who've been there."
           />
 
+          <AllPublishedGuestReviews />
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {testimonials.map((t) => (
               <article

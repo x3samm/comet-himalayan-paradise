@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, MessageSquareText } from "lucide-react";
 import { isLiveSite } from "@/lib/liveSite";
 import { guestFeedback } from "@/lib/guestFeedback";
-import { lock } from "../actions";
+import { lock, moderateFeedback } from "../actions";
 
 export const metadata = { title: "Guest feedback", robots: { index: false, follow: false } };
 
@@ -14,6 +14,8 @@ type Feedback = {
   location: string;
   message: string;
   received_at: string;
+  publication_consent: boolean;
+  published_at: string | null;
 };
 type Inbox = { items: Feedback[]; hasNext: boolean };
 
@@ -34,12 +36,13 @@ async function readInbox(ticket: string, page: number): Promise<Inbox | "expired
 }
 
 export default async function GuestFeedbackInbox({ searchParams }: {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string; notice?: string }>;
 }) {
   if (!(await isLiveSite())) notFound();
   const ticket = (await cookies()).get("chp_panel")?.value;
   if (!ticket) redirect("/staff?view=feedback");
-  const number = Number((await searchParams).page);
+  const { page: requestedPage, notice } = await searchParams;
+  const number = Number(requestedPage);
   const page = Number.isSafeInteger(number) && number > 0 && number <= 100000 ? number : 1;
   const inbox = await readInbox(ticket, page);
   if (inbox === "expired") redirect("/staff?view=feedback");
@@ -53,7 +56,10 @@ export default async function GuestFeedbackInbox({ searchParams }: {
         <form action={lock}><button className="rounded-lg border bg-white px-4 py-2">Lock panel</button></form>
       </div>
       <h1 className="mt-8 text-3xl font-bold text-chp-forest">Guest feedback</h1>
-      <p className="mt-2 text-sm text-stone-600">Private messages from the CHP homepage. Times are in IST.</p>
+      <p className="mt-2 text-sm text-stone-600">Messages from the CHP homepage. Publish only genuine, appropriate reviews that guests agreed to share. Keep personal information out of public reviews. Times are in IST.</p>
+      {notice === "published" && <p role="status" className="mt-4 text-green-800">Review published on the website.</p>}
+      {notice === "unpublished" && <p role="status" className="mt-4 text-green-800">Review removed from the public website.</p>}
+      {notice === "failed" && <p role="alert" className="mt-4 text-red-700">Could not update this review. Please try again.</p>}
       <div className="mt-6 space-y-4">
         {!inbox ? (
           <p role="alert">Feedback is temporarily unavailable. Please reload this page.</p>
@@ -72,6 +78,18 @@ export default async function GuestFeedbackInbox({ searchParams }: {
               <time className="text-sm text-stone-500" dateTime={item.received_at}>{stamp.format(new Date(item.received_at))}</time>
             </div>
             <p className="mt-4 whitespace-pre-wrap break-words border-t border-stone-100 pt-4 leading-relaxed">{item.message}</p>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4">
+              <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-700">
+                {item.published_at ? "Published" : item.publication_consent ? "Awaiting approval" : "Private only"}
+              </span>
+              {item.publication_consent && <form action={moderateFeedback}>
+                <input type="hidden" name="requestId" value={item.request_id} />
+                <input type="hidden" name="page" value={page} />
+                <button name="operation" value={item.published_at ? "unpublish" : "publish"} className="rounded-full bg-green-900 px-5 py-2 text-sm font-semibold text-white hover:bg-green-800">
+                  {item.published_at ? "Unpublish" : "Approve & publish"}
+                </button>
+              </form>}
+            </div>
           </article>
         ))}
       </div>
